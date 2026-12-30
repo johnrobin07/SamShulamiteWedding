@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sam Aditya &amp; Shulamite | Wedding songs</title><link id="song-font" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Great+Vibes&amp;family=Italiana&amp;family=Noto+Serif+Telugu:wght@400;600&amp;display=swap" rel="stylesheet"><style id="song-css">
+    html {
+        background: #e6daf2
+    }
+
+    :root {
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    :root {
+        color-scheme: light;
+        --bg: linear-gradient(135deg, #f6cfdc, #e2d4f6 40%, #cfe6f4 70%, #fbe6c4);
+        --glass: rgba(255, 255, 255, .45);
+        --edge: rgba(255, 255, 255, .8);
+        --ink: #2b2233;
+        --accent: #6d1f4a;
+        --gold: #75571a;
+        --line: rgba(117, 87, 26, .4);
+        --btn: #6d1f4a;
+        --on-btn: #fff
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0
+    }
+
+    body {
+        background: transparent;
+        display: grid;
+        grid-template-columns: 12rem minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        min-height: 100vh;
+        color: var(--ink);
+        font: 1.2rem/1.65 'EB Garamond', 'Noto Serif Telugu', Georgia, serif;
+        text-align: center;
+        overflow-wrap: break-word
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: var(--bg)
+    }
+
+    header, nav, main, .tiles button {
+        background: var(--glass);
+        border: 1px solid var(--edge);
+        -webkit-backdrop-filter: blur(16px) saturate(150%);
+        backdrop-filter: blur(16px) saturate(150%)
+    }
+
+    header {
+        grid-column: 1/-1;
+        grid-row: 1;
+        position: relative;
+        padding: 3rem 1rem 2.5rem;
+        border-width: 0 0 1px;
+        box-shadow: 0 10px 30px rgba(60, 20, 60, .15)
+    }
+
+    h1 {
+        text-wrap: balance;
+        font: 400 clamp(2.6rem, 8vw, 5.5rem) /1.3 'Great Vibes', cursive;
+        color: var(--accent)
+    }
+
+    nav {
+        grid-column: 1;
+        grid-row: 2;
+        margin: .75rem 0 .75rem .75rem;
+        border-radius: 1.25rem
+    }
+
+    #tabs {
+        position: sticky;
+        top: 0;
+        max-height: 100vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: .35rem;
+        padding: .75rem .5rem
+    }
+
+    nav button {
+        flex: none;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-radius: .75rem;
+        color: var(--ink);
+        font: inherit;
+        font-size: 1.1rem;
+        padding: .65rem .8rem;
+        cursor: pointer
+    }
+
+    nav button[aria-current] {
+        background: var(--btn);
+        color: var(--on-btn)
+    }
+
+    button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px
+    }
+
+    main {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: start;
+        width: calc(100% - 1.5rem);
+        max-width: 48rem;
+        margin: .75rem auto;
+        padding: 2rem 1.25rem;
+        border-radius: 1.25rem
+    }
+
+    h2 {
+        font: 400 2.2rem/1.3 Italiana, 'Noto Serif Telugu', serif;
+        color: var(--accent)
+    }
+
+    h3 {
+        font-size: 1.05rem;
+        color: var(--gold);
+        margin-top: 2rem
+    }
+
+    h4 {
+        font-size: 1.4rem;
+        color: var(--accent);
+        margin-top: 2.5rem
+    }
+
+    p {
+        margin-top: 1.2rem
+    }
+
+    h3 + p {
+        margin-top: .2rem
+    }
+
+    .refrain {
+        font-style: italic;
+        color: var(--accent);
+        border-block: 1px solid var(--line);
+        padding: .8rem 0
+    }
+
+    .te {
+        line-height: 2;
+        font-style: normal
+    }
+
+    .cue {
+        display: block;
+        font-size: .9em;
+        font-style: normal;
+        color: var(--gold)
+    }
+
+    .note {
+        border: 1px dashed var(--line);
+        border-radius: .75rem;
+        padding: 1.5rem;
+        margin-top: 1.5rem
+    }
+
+    .tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem
+    }
+
+    .tiles button {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: .4rem;
+        min-height: 9rem;
+        padding: 1rem .5rem;
+        color: var(--ink);
+        border-radius: 1.25rem;
+        font: inherit;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(60, 20, 60, .12);
+        transition: transform .2s
+    }
+
+    .tiles button:hover {
+        transform: translateY(-3px)
+    }
+
+    .tiles small {
+        font-size: .85em
+    }
+
+    .tiles span {
+        font-size: 1.2em;
+        color: var(--accent)
+    }
+
+    .pager {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: .5rem;
+        margin-top: 2.5rem
+    }
+
+    .pager button {
+        background: var(--btn);
+        color: var(--on-btn);
+        border: 0;
+        border-radius: 2rem;
+        padding: .5rem 1.2rem;
+        font: inherit;
+        cursor: pointer
+    }
+
+    @media (max-width: 600px) {
+        body {
+            grid-template-columns: 6.5rem minmax(0, 1fr);
+            font-size: 1.1rem
+        }
+
+        header {
+            padding: 2.25rem .75rem 1.75rem
+        }
+
+        nav {
+            margin: .5rem 0 .5rem .4rem
+        }
+
+        #tabs {
+            padding: .5rem .25rem
+        }
+
+        nav button {
+            font-size: .95rem;
+            line-height: 1.3;
+            padding: .7rem .3rem
+        }
+
+        main {
+            width: calc(100% - .8rem);
+            margin: .5rem auto;
+            padding: 1.25rem .7rem
+        }
+
+        h2 {
+            font-size: 1.7rem
+        }
+    }
+
+    @media (max-height: 500px) {
+        header {
+            padding: 1.25rem 1rem
+        }
+    }
+
+    @media (min-width: 900px) {
+        body {
+            font-size: 1.35rem
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tiles button {
+            transition: none
+        }
+    }
+
+    textarea, input {
+        display: block;
+        width: 100%;
+        margin-top: 1rem;
+        padding: .8rem;
+        font: inherit;
+        color: var(--ink);
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: .75rem
+    }
+
+    textarea {
+        min-height: 18rem
+    }
+
+    .action {
+        margin: 1rem .25rem 0;
+        background: var(--glass);
+        color: var(--accent);
+        border: 1px solid var(--line);
+        border-radius: 2rem;
+        padding: .3rem 1rem;
+        font: inherit;
+        font-size: 1rem;
+        cursor: pointer
+    }
+    </style></head><body>
+<script type="text/plain" id="gratitude">
+    [Verse 1]
+    All my words fall short
+    I got nothing new
+    How could I express
+    All my gratitude?
+
+    [Verse 2]
+    I could sing these songs
+    As I often do
+    But every song must end
+    And You never do
+
+    [Chorus]
+    So I throw up my hands
+    And praise You again and again
+    'Cause all that I have is a
+    Hallelujah, hallelujah
+    And I know it's not much
+    But I've nothing else fit for a King
+    Except for a heart singing
+    Hallelujah, hallelujah
+
+    [Verse 3]
+    I've got one response
+    I've got just one move
+    With my arm stretched wide
+    I will worship You
+    </script>
+<script type="text/plain" id="goodness">
+    VERSE 1
+    I love You Lord
+    Oh Your mercy never fails me 
+    And all my days 
+    I've been held in Your hands 
+    From the moment that I wake up 
+    Until I lay my head 
+    Oh I will sing of the goodness of God 
+
+    CHORUS 
+    All my life You have been faithful
+     All my life You have been so, so good 
+    With every breath that I am able 
+    Oh I will sing of the goodness of God 
+
+    VERSE 2
+     I love Your voice 
+    You have led me through the fire
+     In my darkest night
+     You were close like no other
+     I've known You as a father
+     I've known You as a friend 
+    Oh I have lived in the goodness of God 
+
+    BRIDGE 
+    Your goodness is running after, it’s running after me
+     Your goodness is running after, it’s running after me 
+    With my life laid down, I’m surrendered now, I give You everything 
+
+    Your goodness is running after, it’s running after me 
+    Your goodness is running after, it’s running after me
+     Your goodness is running after, it’s running after me 
+    With my life laid down, I’m surrendered now, I give You everything 
+    Your goodness is running, it keeps running after me
+    </script>
+<script type="text/plain" id="deva" data-title="దేవా నా ప్రభువా">
+    Chorus
+     దేవా నా ప్రభువా నిను గూర్చి ఉప్పొంగె నా హృదయం 2
+
+    Verse 1: 
+    నీ నామమును నే ఘనపరచి - హెచ్చించి పూజింతున్ 2
+    శ్లాఘించి కొనియాడుటలో - నాకిచ్చిన నీ కృపకై 2
+    Verse 2: 
+    దవళవర్ణుడ రత్నవర్ణుడవు - నా ప్రియుడవు నీవే ప్రభూ
+    పదివేలలో నిను గుర్తించెదను - నా పరమ పితా నిన్ను 
+    Verse 3: 
+    గొర్రెపిల్ల పెండ్లి విందునందు - రారాజు రూపమును
+    నిరతంబును చూచె నిరీక్షణతో - నింగిని నే జూచెదను
+    </script>
+<script type="text/plain" id="worship2" data-title="అద్భుత దీవెనలు - ప్రభువా కుమ్మరించితివి">
+    Chorus :
+    అద్భుత దీవెనలు - ప్రభువా కుమ్మరించితివి 1 
+    నీదు ప్రేమ అపారము - ప్రభువా మాపై జూపితివి 2 
+
+    Verse 1: 
+    మానవుని చేసినావు - నీ స్వంత రూపమునకు 2 
+    నీ కిష్టులముగా బ్రతికి  2 - దీవెనలెన్నో పొందెదము 2 
+
+    Verse 2: 
+    నూతన జన్మవలన - ఆశీర్వాదములు దొరికె  
+    శాపమును దూరపరచి - సర్వంబు క్రొత్తజేసె 
+
+    Verse 3: 
+    లోకమునుండి వేరై - సిలువను మోయవలెను 
+    అప్పుడే ప్రభు దీవించు - స్వాస్థ్యమును గాంతుమెంతో 
+
+    Verse 4: 
+    తన సుతులుగాను మెలిగి - తన చిత్తమందు నిలిచి 
+    జీవజలమును పొంది - దేవెనలెన్నో పొందెదము 
+
+    Verse 5: 
+    ఆత్మీయముగ నడిచి - శరీర క్రియలను విడిచి 
+    ఆయన స్వరము వినుచు - దీవెనలెన్నో పొందెదము 
+
+    Verse 6: 
+    ఆశీర్వాదముల కొరకు - పిలువబడియున్న మనము 
+    ఆజ్ఞలను నెరవేర్చినచో - దీవెనలెన్నో పొందెదము
+    </script>
+<script type="text/plain" id="worship3" data-title="గుణవంతురాలైన   ఘనమైన స్త్రీయే">
+    Chorus :
+    గుణవంతురాలైన   ఘనమైన   స్త్రీయే
+    గొప్పది  యెంతో   వెలగల   ముత్యము కన్న
+
+    Verse 1: 
+    క్రీస్తేసు రక్తములో కడుగబడి -  కృపద్వారా రక్షణ పొందిన స్త్రీయే
+    కొనియాడ తగినది ధన్యురాలు తానే
+
+    Verse 2: 
+    నీ జనమే నా జనమని ఎంచుకొని -  నిజదేవుని వెదకి వెంటాడిన రూతు
+    కొనియాడ తగినది ధన్యురాలు తానే 
+
+    Verse 3: 
+    దేవుని సన్నిధిలో ప్రార్థించగా -  దేవుడు హన్నా ప్రార్థన వినెను
+    కొనియాడ తగినది ధన్యురాలు తానే 
+
+    Verse 4: 
+    ఇశ్రాయేలు ప్రజలకు న్యాయము తీర్చి - యుద్దము జయించెను దెబోరా
+    కొనియాడ తగినది ధన్యురాలు తానే 
+
+    Verse 5: 
+    నేను నశించిన నశించెదనని -  తన ప్రజలకై ఎస్తేరు ప్రార్థించె
+    కొనియాడ తగినది ధన్యురాలు తానే 
+
+    Verse 6: 
+    ఆభరణ వస్త్రాలంకారముగాక -  అక్షయాలంకారము కల్గిన స్త్రీయే
+    కొనియాడ తగినది ధన్యురాలు తానే 
+
+    Verse 7: 
+    ప్రభుయేసుని గుణగణములను కల్గి -  పృథివిపై ప్రభు కొరకై నిలిచెడు స్త్రీయే
+    కొనియాడ తగినది ధన్యురాలు తానే
+    </script>
+<script type="text/plain" id="blessing">
+    [Verse]
+    The Lord bless you
+    And keep you
+    Make His face shine upon you
+    And be gracious to you
+    The Lord turn His
+    Face toward you
+    And give you peace
+
+    [Chorus]
+    Amen, amen, amen
+    Amen, amen, amen
+
+    [Verse]
+    The Lord bless you
+    And keep you
+    Make His face shine upon you
+    And be gracious to you
+    The Lord turn His
+    Face toward you
+    And give you peace
+    </script>
+<script type="text/plain" id="showers">
+    1. There shall be showers of blessing:
+    This is the promise of love;
+    There shall be seasons refreshing,
+    Sent from the Savior above.
+
+    Refrain
+    Showers of blessing,
+    Showers of blessing we need;
+    Mercy-drops round us are falling,
+    But for the showers we plead.
+
+    2. There shall be showers of blessing—
+    Precious reviving again;
+    Over the hills and the valleys,
+    Sound of abundance of rain.
+
+    3. There shall be showers of blessing;
+    Send them upon us, O Lord!
+    Grant to us now a refreshing;
+    Come, and now honor Thy Word.
+
+    4. There shall be showers of blessing;
+    O that today they might fall,
+    Now as to God we’re confessing,
+    Now as on Jesus we call!
+
+    5. There shall be showers of blessing,
+    If we but trust and obey;
+    There shall be seasons refreshing,
+    If we let God have His way.
+    </script>
+<script type="text/plain" id="extra1798603998840" data-extra="" data-title="సంతసిల్లును మీ హృదయాలు">
+    Chorus: 
+    సంతసిల్లును మీ హృదయాలు 2 - సీయోను మహిమజూచి 2
+
+    Verse 1:
+    సుందర వరుడు యేసు ప్రభువు 2 - సుందరవతి సీయోను 2 
+    శాశ్వత శోభాతిశయముతో 2 - భాసిల్లుటను జూచి 2 
+
+    Verse 2: 
+    నీలమయ నిత్య పునాదులు  - మేలిమి ఛాయామణులు  
+    సూర్యకాంత సుగంధములు  - పుష్యరాగ నిర్మితము 
+
+    Verse 3: 
+    నిత్య మహిమతో వెలిగెడు  - ముత్యాల గుమ్మములు 
+    స్వచ్ఛమగు సువర్ణమయము  - ఆశ్చర్య నగరము
+
+    Verse 4: 
+    జీవవృక్షము జీవఫలములు  - జీవామృతపానము  
+    కాంతి వంతముగా మెరిసేటి  - వింతలుగొల్పు నగరము 
+
+    Verse 5: 
+    స్వర్ణ సమము దాని ప్రజలు  - సంతోష సహితులు  
+    దూతలే వింతపడునట్లు  - ఖ్యాతిని కలిగిన వారు 
+
+    Verse 6: 
+    మందిర సమృద్ధిని వారు  - తృప్తి నొందుచున్నారు  
+    ఆనంద ప్రవాహమునందు  - పానము చేయుచున్నారు
+
+    Verse 7: 
+    దేవుడు సెలవిచ్చినయట్టి  - దేవో క్తులలో నేది  
+    జరుగకుండగ పోలేదు  - వరుసగా నెరవేరెన్ 
+    </script>
+<script type="text/plain" id="extra1798604113591" data-extra="" data-title="పరమ వరుడు యేసు ప్రభువు రానై యున్నాడు">
+    Chorus : 
+    పరమ వరుడు యేసు ప్రభువు రానై యున్నాడు
+    సిద్దపడు మేలుకొను ఆనందముతో సంధింప
+
+    Verse 1: 
+    నీవు అనుకొనని ఘడియలో మన ప్రభువు త్వరగా వచ్చును
+    సిద్ధముగా నుండు వారెల్లరు - ఆనందముగా తనతో వెళ్ళెదరు 
+
+    Verse 2: 
+    ఆ సయమెంతో సంతోషము  - అందరి కన్నీరు తుడువబడున్
+    శాంతి సమాధాన రాజ్యములో - వెయ్యేండ్లు రాజ్యము నేలెదవు 
+
+    Verse 3: 
+    ఆత్మలో నజాగ్రత్తతో నుండక - మేలుకొను ఘడియ ఇదియే
+    బుద్ధిలేని కన్యలను బోలి - నిద్రించుచున్న విడువబడుదువు 
+
+    Verse 4: 
+    బుద్ధిగల కన్యలవలే నిగ్రహముతో దీపము ఆరిపోకుండ నుంచిన
+    మన పెండ్లి కుమారుండొచ్చు  వేళ  - ఆనందముతో నెదురుకొందుము 
+
+    Verse 5: 
+    ధన్యులు సిద్ధపడిన వారే - హల్లెలూయ - హల్లెలూయ
+    నిశ్చయముగా నెత్తబడుదురు -  హల్లెలూయ -హల్లెలూయ 
+    </script>
+<script type="text/plain" id="extra1798604249964" data-extra="" data-title="శక్తిగల షాలేమురాజా ">
+    Chorus : 
+    శక్తిగల షాలేమురాజా షారోను రోజా - స్తుతియించెదము యేసు 2 
+
+    Verse 1: 
+    కాలము సంపూర్ణముగ పరిణమించగానే
+    కన్య గర్భమున ప్రభో జన్మించితి వీవు - జన్మించితి వీవు 
+    కట్టెదను నా సంఘము నని సెలవిచ్చి  
+    కట్టుచున్నావు మమ్ముల నీ స్వరూపమునకు - నీ ఆలయముగను 
+
+    Verse 2: 
+    అక్కడను ఇక్కడ నొక్కొక్కరిని యేరి 
+    అద్భుతముగను జత చేయువాడ వీవు - చేయువాడ వీవు 
+    నూతన దంపతులను వింతగా దీవించి  
+    అంతకంతకు వర్ధిల్ల జేయువాడ వీవే - కాయువాడ వీవే 
+
+    Verse 3: 
+    వ్యక్తులను కుటుంబములనుగా మార్చివేసి 
+    శక్తిగల సంఘ వధువుగ మార్చివేసి - నీవే మార్చివేసి
+    వింతగా నా వధువునకు వరుండవై నావు  
+    ఆంతము లేదహా నీ మహిమ రాజ్యమునకు - హల్లెలూయా ఆమెన్ 
+
+    </script>
+<script type="text/plain" id="extra1798604746361" data-extra="" data-title="పరిశుద్ధ పరిశుద్ధ పరిశుద్ధ ప్రభువా">
+    Verse 1: 
+    పరిశుద్ధ పరిశుద్ధ పరిశుద్ధ ప్రభువా - వరదూతలైన నిన్ వర్ణింప గలరా
+
+    Verse 2: 
+    పరిశుద్ధ జనకుడా   పరమాత్మ రూపుడా - నిరుపమ బలబుద్ధి నీతి ప్రభావా
+
+    Verse 3: 
+    పరిశుద్ధ తనయుడా  నరరూపధారుడా - నరులను రక్షించు కరుణా నముద్రా
+
+    Verse 4: 
+    పరిశుద్ధమగు నాత్మ వరములిడు నాత్మ - పరమానంద ప్రేమ భక్తుల కిడుమా
+
+    Verse 5: 
+    జనక కుమారాత్మలను నేక దేవ - ఘన మహిమ చెల్లును దనర నిత్యముగా
+    </script>
+<script type="text/plain" id="extra1798604842584" data-extra="" data-title="గొఱ్ఱెపిల్ల వివాహోత్సవ">
+    Chorus : 
+    గొఱ్ఱెపిల్ల వివాహోత్సవ సమయము వచ్చెను రండి 2 
+
+    Verse 1: 
+    సర్వాధి కారియు - సర్వోన్నతుండైన 2 
+    మన తండ్రిని ఘనపరచి - మన ముత్సహించెదము 2 
+
+    Verse 2: 
+    సిద్ధపడెను వధువు - సుప్రకాశము గల  
+    నిర్మల వస్త్రములతో - నలంకరించు కొనెన్
+
+    Verse 3: 
+    పరిశుద్ధుల నీతి - క్రియలే యా వస్త్రములు  
+    గొఱ్ఱె పిల్ల రక్తములో శుద్ధి నొందిన వారు 
+
+    Verse 4: 
+    తెల్లని గుర్రముపై కూర్చుండినవాడు  
+    నమ్మకమై యున్నట్టి - పెండ్లి కుమారుడు
+
+    Verse 5: 
+    దేవుని వాక్యమను - నామము గలవాడు  
+    రక్తములో ముంచిన - వస్త్రమున్ ధరియించె 
+
+    Verse 6: 
+    ప్రేమించి సంఘముకై - ప్రాణంబునిడె ప్రభువు  
+    పరిశుద్ధ పరచుట కొరకై - తానప్పగించుకొనెన్ 
+
+    Verse 7: 
+    శ్రీ యేసు క్రీస్తుండే - సంఘంబునకు శిరస్సు  
+    వాక్య ఉదకముతోడ - శుద్ధిపరచుచుండె 
+
+    </script>
+<script type="text/plain" id="extra1798605034778" data-extra="" data-title="మంగళమే యేసునకు">
+    Chorus: 
+    మంగళమే యేసునకు 1  - మనుజావతారునకు 3
+    శృంగార ప్రభువునకు 2 -  క్షేమాధిపతికి 2
+
+    Verse 1: 
+    పరమ పవిత్రునకు 1 - వరదివ్య తేజునకు 3
+    నిరుప మానందునకు 2 - నిపుణ వేద్యునకు 2 
+
+    Verse 2: 
+    దురిత సంహారునకు - వరసుగుణోద్ధారునకు
+    కరుణా సంపన్నునకు - జ్ఞానదీప్తునకు 
+
+    Verse 3: 
+    సత్య ప్రవర్తునకు- సద్ధర్మశీలునకు
+    నిత్యా స్వయంజీవునకు - నిర్మలాత్మునకు 
+
+    Verse 4: 
+    యుక్తస్తోత్రార్హునకు - భక్త రక్షామణికి
+    సత్య పరంజ్యోతియగు - సార్వభౌమునకు
+
+    Verse 5: 
+    పరమపురి వాసునకు - నరదైవ రూపునకు
+    పరమేశ్వర తనయునకు - బ్రణుతింతుము నీకు 
+    </script>
+<script type="text/plain" id="extra1798605127334" data-extra="" data-title="స్తుతియు మహిమ">
+    Chorus : 
+    స్తుతియు మహిమ ఘనత నీకే యుగయుగముల వరకు 1
+    ఎంతో నమ్మదగిన దేవా 2
+
+    Verse 1: 
+    మా దేవుడవై మాకిచ్చితివి ఎంతో గొప్ప శుభదినము 2
+    మేమందరము ఉత్సహించి సంతోషించెదము 2
+    కొనియాడెదము మరువబడని మేలులజేసెనని 2 
+
+    Verse 2: 
+    నీ వొక్కడవే గొప్ప దేవుడవు ఘనకార్యములు చేయుదువు
+    నీదు కృపయే నిరంతరము నిలిచియుండునుగా
+    నిన్ను మేము ఆనందముతో ఆరాధించెదము 
+
+    Verse 3: 
+    నూతనముగ దినదినము నిలుచు నీదు వాత్సల్యత మాపై
+    ఖ్యాతిగ నిలిచే నీ నామమును కీర్తించెదమెప్పుడు
+    ప్రీతితో మాస్తుతులర్పించెదము దాక్షిణ్య ప్రభువా 
+
+    Verse 4: 
+    నీవే మాకు పరమప్రభుడవై నీ చిత్తము నెరవేర్చితివి
+    జీవమునిచ్చి నడిపించితివి నీ ఆత్మ ద్వారా
+    నడిపించెదవు సమభూమిగల ప్రదేశములో నన్ను 
+
+    Verse 5: 
+    భరియించితివి శ్రమలు నిందలు ఓర్చితివన్ని మాకొరకు  
+    మరణము గెల్చి ఓడించితివి సాతాను బలమున్
+    పరము నుండి మాకై వచ్చే ప్రభుయేసు జయము
+    </script><header>
+        <h1>Sam Aditya &amp; Shulamite</h1>
+        <div>Sing and celebrate with us</div>
+    </header><nav aria-label="Songs"><div id="tabs"></div></nav><main id="page"></main><script id="song-app" data-finished="">
+    const pages = [
+    {
+        id: 'welcome',
+        tab: 'Welcome'
+    },
+    {
+        id: 'groom',
+        tab: 'Groom’s entry',
+        title: 'Gratitude',
+        slot: 'gratitude'
+    },
+    {
+        id: 'bride',
+        tab: 'Bride’s entry',
+        title: 'Goodness of God',
+        slot: 'goodness'
+    },
+    {
+        id: 'worship',
+        tab: 'Worship',
+        title: 'Worship songs',
+        slots: ['deva', 'worship2', 'worship3']
+    },
+    {
+        id: 'signatures',
+        tab: 'Signatures',
+        title: 'The Blessing',
+        slot: 'blessing'
+    },
+    {
+        id: 'exit',
+        tab: 'Couple’s exit',
+        title: 'Showers of Blessing',
+        slot: 'showers'
+    }
+    ];
+    const nav = document.getElementById('tabs'),
+        main = document.getElementById('page');
+
+    function el(tag, text, parent, cls) {
+        const e = document.createElement(tag);
+        if (text)
+            e.textContent = text;
+        if (cls)
+            e.className = cls;
+        parent.appendChild(e);
+        return e;
+    }
+    function lyrics(slot) {
+        const text = document.getElementById(slot).textContent.trim();
+        if (!text) {
+            el('div', 'The words for this song will be added here.', main, 'note');
+            return
+        }
+        let chorus = false;
+        text.split(/\n\s*\n/).forEach(block => {
+            let para = null;
+            block.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+                let head = '',
+                    m;
+                if (m = line.match(/^\[?\s*((?:pre-)?chorus|verse|bridge|refrain|intro|outro|tag)\s*(\d*)\s*\]?\s*:?$/i)) {
+                    head = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() + (m[2] ? ' ' + m[2] : '');
+                    line = '';
+                } else if (m = line.match(/^(పల్లవి)\s*:?\s*(.*)$/)) {
+                    head = m[1];
+                    line = m[2]
+                }
+                else if (m = line.match(/^(\d+)\s*[.:]\s*(.*)$/)) {
+                    head = 'Verse ' + m[1];
+                    line = m[2]
+                }
+                if (head) {
+                    el('h3', head, main);
+                    para = null;
+                    chorus = /^(chorus|refrain|పల్లవి)/i.test(head)
+                }
+                if (!line)
+                    return;
+                const te = /[\u0C00-\u0C7F]/.test(line),
+                    cue = line.match(/\|\|.*\|\|$/);
+                if (cue)
+                    line = line.slice(0, cue.index).trim();
+                if (te)
+                    line = line.replace(/\s+2$/, ' (×2)');
+                if (!para)
+                    para = el('p', '', main, (chorus ? 'refrain ' : '') + (te ? 'te' : ''));
+                else
+                    el('br', '', para);
+                line.split(/\*\*(.+?)\*\*/).forEach((part, i) => {
+                    if (part)
+                        i % 2 ? el('strong', part, para) : para.append(part)
+                });
+                if (cue)
+                    el('span', cue[0], para, 'cue');
+            });
+            if (para)
+                chorus = false;
+        });
+    }
+    let current,
+        editing = null,
+        dirty = false;
+    function song(id) {
+        const slot = document.getElementById(id),
+            named = 'title' in slot.dataset;
+        if (editing !== id) {
+            if (named)
+                el('h4', slot.dataset.title, main);
+            lyrics(id);
+            if (!finished())
+                el('button', slot.textContent.trim() ? 'Edit words' : 'Add words', main, 'action').onclick = () => {
+                    editing = id;
+                    show(current)
+                };
+            return;
+        }
+        if (named) {
+            const name = el('input', '', main);
+            name.value = slot.dataset.title;
+            name.setAttribute('aria-label', 'Song name');
+            name.oninput = () => {
+                slot.dataset.title = name.value;
+                dirty = true
+            };
+        }
+        const bar = el('div', '', main),
+            box = el('textarea', '', main);
+        box.value = slot.textContent.trim();
+        box.placeholder = 'Paste or type the words here';
+        box.setAttribute('aria-label', 'Song words');
+        const keep = () => {
+            slot.textContent = '\n' + box.value.replace(/<\/script/gi, '') + '\n';
+            dirty = true
+        };
+        box.oninput = keep;
+        ['Verse', 'Chorus', 'Bridge', 'Bold'].forEach(n => {
+            el('button', n, bar, 'action').onclick = () => {
+                const a = box.selectionStart,
+                    b = box.selectionEnd;
+                if (n === 'Bold')
+                    box.setRangeText(box.value.slice(a, b).replace(/^(.*\S.*)$/gm, '**$1**'));
+                else
+                    box.setRangeText((a && box.value[a - 1] !== '\n' ? '\n' : '') + '[' + n + ']\n', a, a, 'end');
+                keep();
+                box.focus();
+            };
+        });
+        el('button', 'Done', main, 'action').onclick = () => {
+            editing = null;
+            show(current)
+        };
+        if ('extra' in slot.dataset)
+            el('button', 'Remove song', main, 'action').onclick = () => {
+                slot.remove();
+                editing = null;
+                dirty = true;
+                show(current)
+            };
+    }
+    const hosted = !!(window.claude && window.claude.use);
+    let saver = null;
+    if (hosted)
+        window.claude.use('downloads').then(d => {
+            saver = d;
+            if (dirty && editing === null)
+                show(current)
+        });
+    const app = document.getElementById('song-app');
+    const finished = () => 'finished' in app.dataset;
+    async function save() {
+        const q = x => document.querySelector(x).outerHTML;
+        const slots = [...document.querySelectorAll('script[type="text/plain"][id]')].map(x => x.outerHTML).join('\n');
+        const data = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sam Aditya &amp; Shulamite | Wedding songs</title>' + q('#song-font') + q('#song-css') + '</head><body>\n' + slots + q('header') + '<nav aria-label="Songs"><div id="tabs"></div></nav><main id="page"></main>' + q('#song-app') + '</body></html>';
+        const filename = finished() ? 'sam-aditya-shulamite-final.html' : 'sam-aditya-shulamite-wedding-songs.html';
+        try {
+            if (saver)
+                await saver.save({
+                    filename,
+                    data
+                });
+            else {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([data], {
+                    type: 'text/html'
+                }));
+                a.download = filename;
+                a.click();
+            }
+            dirty = false;
+            return true;
+        } catch (e) {
+            return false
+        }
+    }
+    function addSong() {
+        const s = document.createElement('script');
+        s.type = 'text/plain';
+        s.id = 'extra' + Date.now();
+        s.dataset.extra = '';
+        s.dataset.title = 'New worship song';
+        document.body.insertBefore(s, document.querySelector('header'));
+        editing = s.id;
+        dirty = true;
+        show(current);
+    }
+    function finishButton() {
+        if (!dirty)
+            el('div', '', main);
+        const b = el('button', 'Finish', main, 'action');
+        let sure = false;
+        b.onclick = async () => {
+            if (!sure) {
+                sure = true;
+                b.textContent = 'Tap again to remove edit buttons';
+                return
+            }
+            app.dataset.finished = '';
+            editing = null;
+            if (!await save())
+                delete app.dataset.finished;
+            show(current);
+        };
+    }
+    addEventListener('beforeunload', e => {
+        if (dirty)
+            e.preventDefault()
+    });
+    function show(id) {
+        const i = Math.max(0, pages.findIndex(p => p.id === id)),
+            p = pages[i];
+        [...nav.children].forEach((b, n) => n === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+        main.textContent = '';
+        current = p.id;
+        if (!i) {
+            el('h2', 'Order of songs', main);
+            el('p', 'Tap a song to follow along.', main);
+            const tiles = el('div', '', main, 'tiles');
+            pages.slice(1).forEach(s => {
+                const b = el('button', '', tiles);
+                el('small', s.tab, b);
+                el('span', s.title, b);
+                b.onclick = () => go(s.id);
+            });
+        } else {
+            el('h2', p.title, main);
+            if (p.by)
+                el('div', p.by, main);
+            if (p.id === 'signatures') {
+                el('p', '“The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace.”', main, 'refrain');
+                el('div', 'Numbers 6:24–26, King James Version', main);
+            }
+            (p.slots || [p.slot]).forEach(song);
+            if (p.id === 'worship') {
+                document.querySelectorAll('script[data-extra]').forEach(x => song(x.id));
+                if (!finished()) {
+                    el('div', '', main);
+                    el('button', 'Add another song', main, 'action').onclick = addSong;
+                }
+            }
+        }
+        if (dirty && (!hosted || saver)) {
+            el('div', '', main);
+            el('button', 'Save to file', main, 'action').onclick = save;
+        }
+        const added = [...document.querySelectorAll('script[type="text/plain"][id]')].some(x => x.id !== 'showers' && x.textContent.trim());
+        if (added && !finished() && (!hosted || saver))
+            finishButton();
+        const pager = el('div', '', main, 'pager');
+        [[i - 1, 'Previous'], [i + 1, 'Next']].forEach(([n, label]) => {
+            const b = el('button', label, pager);
+            if (pages[n])
+                b.onclick = () => go(pages[n].id);
+            else
+                b.style.visibility = 'hidden';
+        });
+    }
+    function go(id) {
+        editing = null;
+        show(id);
+        try {
+            history.replaceState(null, '', '#' + id)
+        } catch (e) {}
+        scrollTo(0, 0);
+    }
+    pages.forEach(p => {
+        el('button', p.tab, nav).onclick = () => go(p.id)
+    });
+    show(location.hash.slice(1));
+    </script></body></html>
