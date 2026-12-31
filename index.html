@@ -29,9 +29,6 @@
 
     body {
         background: transparent;
-        display: grid;
-        grid-template-columns: 12rem minmax(0, 1fr);
-        grid-template-rows: auto 1fr;
         min-height: 100vh;
         color: var(--ink);
         font: 1.2rem/1.65 'EB Garamond', 'Noto Serif Telugu', Georgia, serif;
@@ -70,26 +67,24 @@
     }
 
     nav {
-        grid-column: 1;
-        grid-row: 2;
-        margin: .75rem 0 .75rem .75rem;
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 1;
+        margin: .5rem;
         border-radius: 1.25rem
     }
 
     #tabs {
-        position: sticky;
-        top: 0;
-        max-height: 100vh;
-        overflow-y: auto;
         display: flex;
-        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: .35rem;
-        padding: .75rem .5rem
+        padding: .5rem
     }
 
     nav button {
         flex: none;
-        text-align: left;
+        text-align: center;
         background: none;
         border: 0;
         border-radius: .75rem;
@@ -111,7 +106,7 @@
     }
 
     main {
-        grid-column: 2;
+        grid-column: 1;
         grid-row: 2;
         align-self: start;
         width: calc(100% - 1.5rem);
@@ -227,7 +222,6 @@
 
     @media (max-width: 600px) {
         body {
-            grid-template-columns: 6.5rem minmax(0, 1fr);
             font-size: 1.1rem
         }
 
@@ -236,17 +230,19 @@
         }
 
         nav {
-            margin: .5rem 0 .5rem .4rem
+            margin: .35rem
         }
 
         #tabs {
-            padding: .5rem .25rem
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: .35rem
         }
 
         nav button {
-            font-size: .95rem;
-            line-height: 1.3;
-            padding: .7rem .3rem
+            font-size: .9rem;
+            line-height: 1.2;
+            padding: .45rem .2rem
         }
 
         main {
@@ -263,6 +259,10 @@
     @media (max-height: 500px) {
         header {
             padding: 1.25rem 1rem
+        }
+
+        nav {
+            position: static
         }
     }
 
@@ -305,390 +305,953 @@
         font-size: 1rem;
         cursor: pointer
     }
+
+    .sub {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .5rem;
+        margin-top: 1.25rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--line)
+    }
+
+    .sub button {
+        background: var(--glass);
+        color: var(--accent);
+        border: 1px solid var(--line);
+        border-radius: 2rem;
+        padding: .35rem 1rem;
+        font: inherit;
+        font-size: 1rem;
+        cursor: pointer
+    }
+
+    .sub button[aria-current] {
+        background: var(--btn);
+        color: var(--on-btn)
+    }
+
+    select {
+        margin-top: 1.25rem;
+        width: 100%;
+        max-width: 24rem;
+        padding: .5rem 1rem;
+        font: inherit;
+        color: var(--accent);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 2rem
+    }
+    
+    main.wide { max-width: 70rem }
+    .split { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: 1.25rem }
+    .side { display: flex; flex-direction: column; gap: .3rem; max-height: 70vh; overflow-y: auto; padding: .5rem; background: var(--glass); border: 1px solid var(--edge); border-radius: 1rem }
+    .side button { flex: none; text-align: left; background: none; border: 0; border-radius: .6rem; color: var(--ink); font: inherit; font-size: .95rem; line-height: 1.35; padding: .5rem .6rem; cursor: pointer }
+    .side button[aria-current] { background: var(--btn); color: var(--on-btn) }
+    .side .action { margin: .5rem 0 0; border: 1px solid var(--line); color: var(--accent); text-align: center }
+    .body h4 { margin-top: 0 }
+    @media (max-width: 600px) {
+        main.wide { padding: 1rem .4rem }
+        .split { grid-template-columns: 7rem minmax(0, 1fr); gap: .4rem }
+        .side { padding: .2rem }
+        .side button { font-size: .8rem; padding: .45rem .3rem }
+    }
     </style></head><body>
 <script type="text/plain" id="gratitude">
-    [Verse 1]
-    All my words fall short
-    I got nothing new
-    How could I express
-    All my gratitude?
+                    [Verse 1]
+                    All my words fall short
+                    I got nothing new
+                    How could I express
+                    All my gratitude?
 
-    [Verse 2]
-    I could sing these songs
-    As I often do
-    But every song must end
-    And You never do
+                    [Verse 2]
+                    I could sing these songs
+                    As I often do
+                    But every song must end
+                    And You never do
 
-    [Chorus]
-    So I throw up my hands
-    And praise You again and again
-    'Cause all that I have is a
-    Hallelujah, hallelujah
-    And I know it's not much
-    But I've nothing else fit for a King
-    Except for a heart singing
-    Hallelujah, hallelujah
+                    [Chorus]
+                    So I throw up my hands
+                    And praise You again and again
+                    'Cause all that I have is a
+                    Hallelujah, hallelujah
+                    And I know it's not much
+                    But I've nothing else fit for a King
+                    Except for a heart singing
+                    Hallelujah, hallelujah
 
-    [Verse 3]
-    I've got one response
-    I've got just one move
-    With my arm stretched wide
-    I will worship You
-    </script>
+                    [Verse 3]
+                    I've got one response
+                    I've got just one move
+                    With my arm stretched wide
+                    I will worship You
+                        </script>
 <script type="text/plain" id="goodness">
-    VERSE 1
-    I love You Lord
-    Oh Your mercy never fails me 
-    And all my days 
-    I've been held in Your hands 
-    From the moment that I wake up 
-    Until I lay my head 
-    Oh I will sing of the goodness of God 
+                    VERSE 1
+                    I love You Lord
+                    Oh Your mercy never fails me 
+                    And all my days 
+                    I've been held in Your hands 
+                    From the moment that I wake up 
+                    Until I lay my head 
+                    Oh I will sing of the goodness of God 
 
-    CHORUS 
-    All my life You have been faithful
-     All my life You have been so, so good 
-    With every breath that I am able 
-    Oh I will sing of the goodness of God 
+                    CHORUS 
+                    All my life You have been faithful
+                     All my life You have been so, so good 
+                    With every breath that I am able 
+                    Oh I will sing of the goodness of God 
 
-    VERSE 2
-     I love Your voice 
-    You have led me through the fire
-     In my darkest night
-     You were close like no other
-     I've known You as a father
-     I've known You as a friend 
-    Oh I have lived in the goodness of God 
+                    VERSE 2
+                     I love Your voice 
+                    You have led me through the fire
+                     In my darkest night
+                     You were close like no other
+                     I've known You as a father
+                     I've known You as a friend 
+                    Oh I have lived in the goodness of God 
 
-    BRIDGE 
-    Your goodness is running after, it’s running after me
-     Your goodness is running after, it’s running after me 
-    With my life laid down, I’m surrendered now, I give You everything 
+                    BRIDGE 
+                    Your goodness is running after, it’s running after me
+                     Your goodness is running after, it’s running after me 
+                    With my life laid down, I’m surrendered now, I give You everything 
 
-    Your goodness is running after, it’s running after me 
-    Your goodness is running after, it’s running after me
-     Your goodness is running after, it’s running after me 
-    With my life laid down, I’m surrendered now, I give You everything 
-    Your goodness is running, it keeps running after me
-    </script>
+                    Your goodness is running after, it’s running after me 
+                    Your goodness is running after, it’s running after me
+                     Your goodness is running after, it’s running after me 
+                    With my life laid down, I’m surrendered now, I give You everything 
+                    Your goodness is running, it keeps running after me
+                        </script>
 <script type="text/plain" id="deva" data-title="దేవా నా ప్రభువా">
-    Chorus
-     దేవా నా ప్రభువా నిను గూర్చి ఉప్పొంగె నా హృదయం 2
+                Chorus
+         దేవా నా ప్రభువా నిను గూర్చి ఉప్పొంగె నా హృదయం
 
-    Verse 1: 
-    నీ నామమును నే ఘనపరచి - హెచ్చించి పూజింతున్ 2
-    శ్లాఘించి కొనియాడుటలో - నాకిచ్చిన నీ కృపకై 2
-    Verse 2: 
-    దవళవర్ణుడ రత్నవర్ణుడవు - నా ప్రియుడవు నీవే ప్రభూ
-    పదివేలలో నిను గుర్తించెదను - నా పరమ పితా నిన్ను 
-    Verse 3: 
-    గొర్రెపిల్ల పెండ్లి విందునందు - రారాజు రూపమును
-    నిరతంబును చూచె నిరీక్షణతో - నింగిని నే జూచెదను
-    </script>
-<script type="text/plain" id="worship2" data-title="అద్భుత దీవెనలు - ప్రభువా కుమ్మరించితివి">
-    Chorus :
-    అద్భుత దీవెనలు - ప్రభువా కుమ్మరించితివి 1 
-    నీదు ప్రేమ అపారము - ప్రభువా మాపై జూపితివి 2 
+        Verse 1: 
+        నీ నామమును నే ఘనపరచి - హెచ్చించి పూజింతున్ 
+        శ్లాఘించి కొనియాడుటలో - నాకిచ్చిన నీ కృపకై 
+        Verse 2: 
+        దవళవర్ణుడ రత్నవర్ణుడవు - నా ప్రియుడవు నీవే ప్రభూ
+        పదివేలలో నిను గుర్తించెదను - నా పరమ పితా నిన్ను 
+        Verse 3: 
+        గొర్రెపిల్ల పెండ్లి విందునందు - రారాజు రూపమును
+        నిరతంబును చూచె నిరీక్షణతో - నింగిని నే జూచెదను       
+     </script>
+<script type="text/plain" id="worship2" data-title="పూర్ణ హృదయ స్తోత్రముల్ ">
+Chorus : 
+పూర్ణ హృదయ స్తోత్రముల్ - చెల్లించెద ప్రభునకే 2
 
-    Verse 1: 
-    మానవుని చేసినావు - నీ స్వంత రూపమునకు 2 
-    నీ కిష్టులముగా బ్రతికి  2 - దీవెనలెన్నో పొందెదము 2 
+Verse 1: 
+ఏర్పరచుకోలేదు నేను - ప్రభువే నన్నేర్పరచుకొనెన్ 2
+పాపినైన నాకు - ఆయనే రక్షణ నిచ్చెన్ 2
+పరలోక రాజ్యములో - భాగమునిచ్చెన్ 2 
 
-    Verse 2: 
-    నూతన జన్మవలన - ఆశీర్వాదములు దొరికె  
-    శాపమును దూరపరచి - సర్వంబు క్రొత్తజేసె 
+Verse 2: 
+నా హృదయ పాపమును - తన రక్తములో కడిగెన్
+మృతమైన నా ఆత్మను - జీవింపజేసె ప్రభు
+ఉచితంబుగానే పొందితి - నిత్య జీవం 
 
-    Verse 3: 
-    లోకమునుండి వేరై - సిలువను మోయవలెను 
-    అప్పుడే ప్రభు దీవించు - స్వాస్థ్యమును గాంతుమెంతో 
+Verse 3: 
+నే పాప బంధములో నుండ - హృదయమశాంతితో నిండె
+నా పాప మొప్పుకొనగా - కడిగెను రక్తములో
+శాంతి ఆనందముతో - నన్ను నింపెన్ 
 
-    Verse 4: 
-    తన సుతులుగాను మెలిగి - తన చిత్తమందు నిలిచి 
-    జీవజలమును పొంది - దేవెనలెన్నో పొందెదము 
+Verse 4: 
+వర్ణింపజాలను నేను - ప్రభు యొక్క గొప్ప ప్రేమన్
+పాపిని నను ప్రేమించెన్ - మరువలేనా ప్రేమను
+ప్రశంసలను పాడెద - ప్రభునకే
 
-    Verse 5: 
-    ఆత్మీయముగ నడిచి - శరీర క్రియలను విడిచి 
-    ఆయన స్వరము వినుచు - దీవెనలెన్నో పొందెదము 
+Verse 5: 
+నిత్య రాజ్యము నన్ను చేర్చ - నిత్య నిబంధన చేసె 
+సుఖదుఃఖములందైన - ముగింతు నాదు  పరుగున్
+స్థిరముగ నుందు పరమును చేరువరకు
+</script>
+<script type="text/plain" id="worship3" data-title="స్తుతియు మహిమ">
+Chorus : 
+స్తుతియు మహిమ ఘనత నీకే యుగయుగముల వరకు 1
+ఎంతో నమ్మదగిన దేవా 2
 
-    Verse 6: 
-    ఆశీర్వాదముల కొరకు - పిలువబడియున్న మనము 
-    ఆజ్ఞలను నెరవేర్చినచో - దీవెనలెన్నో పొందెదము
-    </script>
-<script type="text/plain" id="worship3" data-title="గుణవంతురాలైన   ఘనమైన స్త్రీయే">
-    Chorus :
-    గుణవంతురాలైన   ఘనమైన   స్త్రీయే
-    గొప్పది  యెంతో   వెలగల   ముత్యము కన్న
+Verse 1: 
+మా దేవుడవై మాకిచ్చితివి ఎంతో గొప్ప శుభదినము 2
+మేమందరము ఉత్సహించి సంతోషించెదము 2
+కొనియాడెదము మరువబడని మేలులజేసెనని 2 
 
-    Verse 1: 
-    క్రీస్తేసు రక్తములో కడుగబడి -  కృపద్వారా రక్షణ పొందిన స్త్రీయే
-    కొనియాడ తగినది ధన్యురాలు తానే
+Verse 2: 
+నీ వొక్కడవే గొప్ప దేవుడవు ఘనకార్యములు చేయుదువు
+నీదు కృపయే నిరంతరము నిలిచియుండునుగా
+నిన్ను మేము ఆనందముతో ఆరాధించెదము 
 
-    Verse 2: 
-    నీ జనమే నా జనమని ఎంచుకొని -  నిజదేవుని వెదకి వెంటాడిన రూతు
-    కొనియాడ తగినది ధన్యురాలు తానే 
+Verse 3: 
+నూతనముగ దినదినము నిలుచు నీదు వాత్సల్యత మాపై
+ఖ్యాతిగ నిలిచే నీ నామమును కీర్తించెదమెప్పుడు
+ప్రీతితో మాస్తుతులర్పించెదము దాక్షిణ్య ప్రభువా 
 
-    Verse 3: 
-    దేవుని సన్నిధిలో ప్రార్థించగా -  దేవుడు హన్నా ప్రార్థన వినెను
-    కొనియాడ తగినది ధన్యురాలు తానే 
+Verse 4: 
+నీవే మాకు పరమప్రభుడవై నీ చిత్తము నెరవేర్చితివి
+జీవమునిచ్చి నడిపించితివి నీ ఆత్మ ద్వారా
+నడిపించెదవు సమభూమిగల ప్రదేశములో నన్ను 
 
-    Verse 4: 
-    ఇశ్రాయేలు ప్రజలకు న్యాయము తీర్చి - యుద్దము జయించెను దెబోరా
-    కొనియాడ తగినది ధన్యురాలు తానే 
-
-    Verse 5: 
-    నేను నశించిన నశించెదనని -  తన ప్రజలకై ఎస్తేరు ప్రార్థించె
-    కొనియాడ తగినది ధన్యురాలు తానే 
-
-    Verse 6: 
-    ఆభరణ వస్త్రాలంకారముగాక -  అక్షయాలంకారము కల్గిన స్త్రీయే
-    కొనియాడ తగినది ధన్యురాలు తానే 
-
-    Verse 7: 
-    ప్రభుయేసుని గుణగణములను కల్గి -  పృథివిపై ప్రభు కొరకై నిలిచెడు స్త్రీయే
-    కొనియాడ తగినది ధన్యురాలు తానే
-    </script>
+Verse 5: 
+భరియించితివి శ్రమలు నిందలు ఓర్చితివన్ని మాకొరకు  
+మరణము గెల్చి ఓడించితివి సాతాను బలమున్
+పరము నుండి మాకై వచ్చే ప్రభుయేసు జయము
+</script>
 <script type="text/plain" id="blessing">
-    [Verse]
-    The Lord bless you
-    And keep you
-    Make His face shine upon you
-    And be gracious to you
-    The Lord turn His
-    Face toward you
-    And give you peace
+[Verse]
+The Lord bless you
+And keep you
+Make His face shine upon you
+And be gracious to you
+The Lord turn His
+Face toward you
+And give you peace
 
-    [Chorus]
-    Amen, amen, amen
-    Amen, amen, amen
+[Chorus]
+Amen, amen, amen
+Amen, amen, amen
+ [Verse] 
+May His favor be upon you
+And a thousand generations
+And your family and your children
+And their children, and their children 
 
-    [Verse]
-    The Lord bless you
-    And keep you
-    Make His face shine upon you
-    And be gracious to you
-    The Lord turn His
-    Face toward you
-    And give you peace
-    </script>
+May His presence go before you
+And behind you, and beside you
+All around you, and within you
+He is with you, he is with you 
+
+In the morning, in the evening
+In your coming, and your going
+In your weeping, and rejoicing
+He is for you, He is for you  
+[Verse] 
+యెహోవా దీవించి – కాపాడును గాక
+తన సన్నిధి కాంతితో
+నిను కరుణించును గాక
+నీ వైపు తన ముఖమును చూపి
+శాంతినిచ్చును గాక
+ [Chorus]
+ఆ.. ఆ.. ఆ.. ఆమెన్ ఆమెన్ ఆ.. ఆమెన్
+ఆ.. ఆ.. ఆ.. ఆమెన్ ఆమెన్ ఆ.. ఆమెన్ (2)
+ [Verse]
+తన జాలి – నీ పైన
+వెయ్యి తరములు – ఉండు గాక
+నీ వంశం – సంతానం
+వారి పిల్లల – వారి పిల్లలు (4)
+
+నీ ముందు – నీ వెనుక
+నీ పక్కన – నీ చుట్టూ
+నీతోనూ – నీలోనూ
+తన సన్నిధి ఉండు గాక
+
+ఉదయాన – సాయంత్రం
+నీ రాక – పోకలలో
+కన్నీటిలో – సంతోశంలో
+నీ పక్షం – నీ తోడు
+నీ నీడగా – ఉంటాడు
+మన ప్రభువు – నీ వాడు
+నా వాడు – మన వాడు
+</script>
+<script type="text/plain" id="h1" data-more="" data-title="In His time, in His time">
+In His time, in His time
+He makes all things beautiful in His time
+Lord, please show me every day
+As You're teaching me Your way
+That You do just what You say in Your time
+
+In Your time, in Your time
+You make all things beautiful in Your time
+Lord, my life to You I bring
+May each song I have to sing
+Be to You a lovely thing in Your time
+</script>
+<script type="text/plain" id="h2" data-more="" data-title="Saari srshti ke maalik tumhi ho">
+Verse 1
+Saari srshti ke maalik tumhi ho
+Saari srshti ke rakshak tumhi ho
+Karte hain tujhko saadar pranaam
+Gaate hain tere hi gun gaan
+Chorus
+ha... ha... ha... haaleluyyaah
+ Verse 2
+Saari srshti ko tera sahaara
+Saare sankat se hamako bachaana
+Tere haathon mein jivan hamaara hai
+Apni raahon par humako chalaana
+ Verse 3
+Ham hai tere haathon ki rachana
+Ham par rahe teri karuna
+Tan, man, dhan hamaara tera hai
+Inhen shaitaan ko chhune na dena
+ Verse 4
+Ab dur nahin hai kinaara
+Dhiraj ko hamaare badhaana
+Jivan ki hamaari is naiyya ko
+Bhav saagar mein khone na dena
+</script>
+<script type="text/plain" id="h3" data-more="" data-title="Dhanyawad ke saath stuti gaoonga ">
+Chorus: 
+Dhanyawad ke saath stuti gaoonga 
+Hey yeeshu mere Khuda 
+Upkaar tere hain beshumaar 
+Koti koti stuti dhanyawad 
+Verse 1
+Yogyata se badke diya hai 
+Apni daya se tune mujhe 
+Mangne se zyaada mila mujhe 
+Aabhaari hun prabhu mai 
+Verse 2
+Tu hai sacha zinda khuda 
+Tujh par hi bharosa mera 
+Seva poori karke paoon inaam 
+Prabhu aisa do vardaan
+</script>
+<script type="text/plain" id="h4" data-more="" data-title="Bind us together, Lord">
+Chorus
+Bind us together, Lord
+Bind us together
+With cords that cannot be broken
+Bind us together, Lord
+Bind us together
+Bind us together in Love
+
+Verse 1
+There is only one God,
+There is only one King
+There is only one Body,
+That is why we sing.
+Verse 2
+Fit for the glory of God,
+Purchased by His precious Blood
+Born with the right to be free
+Jesus the victory has won.
+Verse 3
+We are the family of God
+We are the promise divine
+We are God's chosen desire
+We are the glorious new wine.
+</script>
+<script type="text/plain" id="h5" data-more="" data-title="राजकुमारी तू सुन">
+chorus : 
+राजकुमारी तू सुन, और कान लगाके जरा तू ध्यान दे, (2)
+भूल जा अपने घर और अपने लोगों को, (2)
+राजा तेरे रूप की चाह करेगा ।।          (2)
+
+Verse 1: 
+वही प्रभु तेरा है, ऐ बेटी तू उसे अब झुक के दण्डवत कर, (2)
+सोर की बेटी भी भेंट आके करेगी, (2)
+प्रजा के लोग तुझ से प्रसन्न होवेंगे । (2)   राजकुमारी...
+
+Verse 2: 
+रानी कैसी सुन्दर है, वह महलों में अपने राजा की चहेती है।
+वस्त्र पर उसके सब बूटे कड़े हैं,
+राजा के महलों में ऐसी ही जाएगी ।
+
+Verse 3: 
+तेरी सहेलियाँ भी, तेरे पीछे-पीछे महलों में वे जाएँगी,
+राजा उन्हें खुश हो महलों में लाएगा,
+महलों में राजा के तब वे रहेंगीं।
+
+Verse 4: 
+बेटे तेरे ऐ रानी, गद्दी पर अपने पिता की वे बैठेंगे,
+जिनको राजा अधिकारी बनाएगा,
+देश-देश के लोग तुझे धन्यवाद कहेंगे।
+</script>
+<script type="text/plain" id="h6" data-more="" data-title="దేవా! నీ తలంపులు నా">
+Chorus : 
+దేవా! నీ తలంపులు నా - కెంతో ప్రియము ఎంతో ప్రియము 2 
+వాటిమొత్తము దాసుడనగునే - నెంచి చెప్పెద గొప్పది గొప్పది 2 
+
+Verse 1: 
+పాతాళపు పాశములు - నన్ను అరికట్టగా 2
+ ఆవరించె మరణ ఉరులు 2  - క్రుంగిపోతినో దేవా 3 
+ప్రార్థనలో మొఱ్ఱపెట్ట - వింటివి నా దీనధ్వని 2 
+అందుకే నే పాడెద - కీర్తించెద 1 
+
+Verse 2: 
+నా మీదికి లేచువారు - నన్ను బెదరించెడు వారు  
+ దేవా  నీ రక్షణ నా నుండి - దాటిపోయెననె వారు  
+ప్రార్థనలో మొఱ్ఱపెట్ట - వింటివి నా దీనధ్వని  
+అందుకే నే పాడెద - కీర్తించెద 
+
+Verse 3: 
+నీవే నా కాపరి నంటివి - కాపుదలలో రాలేక యుంటిని
+ పాపినై యుండి పాపమెరుగనంటి  - శాపగ్రస్తుడనైతి దేవా  
+ప్రార్థనలో మొఱ్ఱపెట్ట - వింటివి నా దీనధ్వని 
+అందుకే  - నే పాడెద - కీర్తించెద
+
+Verse 4: 
+మూతవేసిన నా మూర్ఖతయును  - దాగియుండిన నా పాపమును 
+విప్పిచూపి శిక్షింపనంటివి - కక్షలేని నా దేవా
+అర్హతలేనివాడను - సర్వము పోయినవాడను 
+ అందుకే నే పాడెద - కీర్తించెద 
+
+Verse 5: 
+నేను నీ కట్టడలను - నేర్చుకొనునట్లును 
+శ్రమపొంది యుండుట నాకు  - మేలని నేర్పించితివి 
+నీ ధర్మ శాస్త్రము నాకు ప్రియము - దినమెల్ల నేను
+ధ్యానింతును అందుకే నే పాడెద - కీర్తించెద
+
+Verse 6: 
+పర్వతములు తొలగిపోయినను - తత్తరిల్లిన మెట్టలు మట్టమై 
+ఒట్టు పెట్టుకొని నేను చెప్పెద - విడచిపోదు నిన్ నాదు కృప
+ నీ వాగ్దానములకే నా స్తోత్రము - నా ఆర్త  ధ్వనులు నా హృదయ ధ్యానం
+  అంగీకరించు దేవా - కీర్తించెద 
+
+Verse 7: 
+నేను చేయునది ఇపుడు - నీవు ఎరుగజాలవనె 
+తెలిసికొందువు నీవు ఇక ముందుకు  - నా పరిపూర్ణ మార్గమిదే 
+వింటిని నే నీ స్వరము  - కంటిని నే నీ రూపము
+హల్లెలూయ పాడెద - కీర్తించెద
+</script>
+<script type="text/plain" id="h7" data-more="" data-title="కృప కనికరముల - మా దేవా - కృతజ్ఞతనర్పింతు">
+Chorus :
+కృప కనికరముల - మా దేవా - కృతజ్ఞతనర్పింతు 2
+
+Verse 1: 
+యెహోవా చేసిన - ఉపకారములకై ఆయన కేమి చెల్లింతును? 2
+యెహోవా నామమున - ప్రార్థన జేసెదను 2 - రక్షణ పాత్రచేబూని 1 
+
+Verse 2: 
+యెహోవాకు నా - మ్రొక్కుబడి చెల్లింతు యెహోవా దాసుడను నేను 
+యెహోవా ప్రజలలో - యెరూషలేములో  - ఎల్లప్పుడు స్తుతింతు 
+
+Verse 3: 
+తల్లి గర్భమున - రూపింపబడక మునుపే నన్ను - ఎరిగితివి 
+తల్లి గర్భమునుండి - బయలుపడకముందే  - ప్రతిష్టించితివి 
+
+Verse 4: 
+పూర్ణ మనస్సుతో - నన్ను వెదకిన నన్ను కనుగొందురంటివి 
+కరుణతో నీవే - నన్ను వెదకి - రక్షించితివి ప్రభువా 
+
+Verse 5: 
+దూషకుడను - హింసకుడను హానికరుడనై యుంటిని 
+దాసునిగా నన్ను - జేసికొంటివి - దోషముల బాపి 
+
+Verse 6: 
+ఇది నీకొరకై - విరువబడిన నా శరీరమనియంటివి 
+ఇది నీ పాప - క్షమకొరకై - చిందిన రక్తమంటివి 
+
+Verse 7: 
+నీదు కృపతో - నాదు యేసు నన్ను నీవు - రక్షించితివి 
+కాదునాదు - క్రియలవలన - ఇది దేవుని వరమే 
+
+Verse 8: 
+చెప్పనశక్యము - మహిమా యుక్తము నీవొసంగిన - సంతోషము 
+తప్పకుండ హల్లెలూయ - పాటపాడెదన్
+</script>
+<script type="text/plain" id="h8" data-more="" data-title="Guide me, O Thou great Jehovah">
+Verse 1:
+Guide me, O Thou great Jehovah,
+pilgrim through this barren land.
+I am weak, but Thou art mighty;
+hold me with thy powerful hand.
+Bread of heaven, bread of heaven,
+feed me till I want no more;
+feed me till I want no more.
+
+Verse 2:
+Open now the crystal fountain,
+whence the healing stream doth flow;
+let the fire and cloudy pillar
+lead me all my journey through.
+Strong deliverer, strong deliverer,
+be Thou still my strength and shield;
+be Thou still my strength and shield.
+
+Verse 3:
+When I tread the verge of Jordan,
+bid my anxious fears subside;
+death of death and hell's destruction,
+land me safe on Canaan's side.
+Songs of praises, songs of praises,
+I will ever give to Thee;
+I will ever give to Thee.
+</script>
+<script type="text/plain" id="h9" data-more="" data-title=" నూతనమైన యెరుషలేము పరిశుద్ధ పట్టణము ">
+Chorus : 
+నూతనమైన యెరుషలేము పరిశుద్ధ పట్టణము 2
+దానికి మనలను పాత్రుల జేసిన 2
+మన ప్రభు యేసుకే వందన స్తుతులు 2 
+
+Verse 1: 
+సమాధాన సంతోషము పరిపూర్ణముగా నిండియున్నది 2 
+శాంతి దాత యేసు ప్రభువు యేలుచున్న రాజ్యములో 2 
+మనలను పాలివారిగ జేసిన 2  -  రారాజునకే స్తోత్రములు 1 
+
+Verse 2: 
+మన పాపములను క్షమియించెనుగా కల్వరిసిలువ రక్తము ద్వారా  
+తన పరిశుద్ధతయందు మనల పాలివారినిగ  జేసె  
+మహిమాపూర్ణుడ మాదేవ  -  మనసార నిను పాడెదను 
+
+Verse 3: 
+పరిశుద్ధ పట్టణము యెంతో సౌందర్యము కలిగియున్నది  
+భర్త కొరకు సిద్ధపడిన పెండ్లి కుమార్తెగా నుండెనుగా  
+తన వధువుగా జేసిన ప్రభుకే  -  స్తుతిచెల్లించెదము నిరతం 
+
+Verse 4: 
+దేవుడే మనతో నివసించును - కాపురముండును మనతో నిత్యము  
+దేవుడే మనకు తోడై యుండి - నడుపును మనల పరమునకు  
+మనలను ప్రేమించిన ప్రభునే  -  ఆరాధించి మ్రొక్కెదము
+
+Verse 5: 
+మనకన్నుల ప్రతి భాష్పములను తుడిచివేయును మన ప్రభు యేసు  
+మరణము దుఃఖము వేదనయుండదు పరిశుద్ధ నగరములో  
+మరణము లోకము సాతానున్ - గెలిచిన ప్రభునే పూజింతుము 
+</script>
+<script type="text/plain" id="h10" data-more="" data-title="పరిశుద్ధ పట్టణము క్రొత్త యెరూషలేము">
+Chorus : 
+పరిశుద్ధ పట్టణము క్రొత్త యెరూషలేము - పరము నుండి వచ్చుట చూచితిని 1
+భర్త కొరకు అలంకరింపబడిన - పెండ్లి కుమార్తెగా చూచితిని 2 
+
+Verse 1: 
+సింహాసనమందు గొప్ప శబ్దముతో - బలముగ పలికిన స్వరము వింటిన్ 2 
+దేవుడు నివసించు మానవులతో 
+ తానే వారితో సదా వసించున్ 1 
+
+Verse 2: 
+దేవుడు తానే వారితో నుండి  - ఆయన వారికి తండ్రియగును 
+ప్రతి బాష్పబిందువుల తుడిచివేయున్
+ మరణము దుఃఖము ఏడ్పు నిక నుండదు 
+
+Verse 3: 
+మొదటి సంగతులు గతించు చుండె - పరికించుము సర్వము క్రొత్తవాయె  
+సింహాసన మందుండి ప్రభువే పలికె 
+నూతనముగా నే చేసితి ననెను
+
+Verse 4: 
+ఈ వాక్యము విశ్వాసులకు యోగ్యము - సత్యమై మారనిదై యుండు నెప్పుడు  
+ఆది యంతము అల్ఫా ఓమేగ 
+దప్పి గొన్న వానికి జలము లిచ్చున్ 
+
+Verse 5: 
+జయించువారు వీటన్నింటిని - వారసులై స్వతంత్రించు కొందురు 
+ఆయన వారికి దేవుడై యుండి - వారాయనకు పుత్రులవుదురు 
+</script>
+<script type="text/plain" id="h11" data-more="" data-title="ప్రభు గొప్ప కార్యములు చేసెనని మనముత్సహించెదము ">
+Chorus : 
+ప్రభు గొప్ప కార్యములు చేసెనని మనముత్సహించెదము 2  
+ప్రభు గొప్ప మేలుల వర్షము మనపై కురిపించె నహా 2   
+
+Bridge : 
+ఆహా స్తోత్రము స్తోత్రములు - ఇంతవరకు కాచె 2  
+పాత్రులముగా సేవింతుము 2
+
+Verse 1: 
+దైవ కార్యములు జనముల మధ్య - ప్రసిద్ధి చేయుదము 2
+దేవుని ఆశ్చర్య కార్యము మనలో - ధ్యానించి పాడెదము 2 
+
+Verse 2: 
+సంగీత గానములతోను - సన్నుతించుచు ప్రభుని
+సితార స్వర మండలములతో - మన మార్భాటించెదము 
+
+Verse 3: 
+మన భారములన్నియు తొలగించి  - ఘనకార్యములను జేసె
+దినమెల్ల పాడుచు ఘనపరచెదము - చాటించెద మిలలో 
+
+Verse 4: 
+నూతన కార్యములు చేయువాడు - ప్రభు వాశ్చర్యకరుడు
+బలమగు కార్యములు చేయువాడాయనే ధైర్యముగా పాడెదం 
+
+Verse 5: 
+ప్రేమా సౌందర్యములు గలవాడు క్షేమము నిచ్చువాడు
+మహిమైశ్వర్యములు గలవాడాయనే మహిని బొగడెదము 
+
+Verse 6: 
+మనకెన్నో వాగ్దానము లిచ్చె మన మనుభవించితిమి
+ఘనతా మహిమ ప్రభావము ప్రభునకే హల్లెలూయా ఆమెన్ 
+</script>
+<script type="text/plain" id="h12" data-more="" data-title="Come, Thou Fount of Every Blessing">
+[Verse]
+Come, thou Fount of every blessing;
+tune my heart to sing thy grace;
+streams of mercy, never ceasing,
+call for songs of loudest praise.
+Teach me some melodious sonnet,
+sung by flaming tongues above;
+praise the mount! I’m fixed upon it,
+mount of God’s unchanging love!
+
+[Verse]
+Here I raise my Ebenezer;
+hither by thy help I’m come;
+and I hope, by thy good pleasure,
+safely to arrive at home.
+Jesus sought me when a stranger,
+wandering from the fold of God;
+he, to rescue me from danger,
+interposed his precious blood.
+[Verse]
+O to grace how great a debtor
+daily I’m constrained to be!
+Let that grace now, like a fetter,
+bind my wandering heart to thee.
+Prone to wander, Lord, I feel it,
+prone to leave the God I love;
+here’s my heart; O take and seal it;
+seal it for thy courts above.
+</script>
+<script type="text/plain" id="h13" data-more="" data-title="Be thou my vision, O Lord of my heart">
+Verse 1 
+Be thou my vision, O Lord of my heart;
+Naught be all else to me save that thou art.
+Thou my best thought by day and by night;
+Waking or sleeping, thy presence my light.
+Verse 2 
+Be thou my wisdom, and thou my true Word;
+I ever with thee and thou with me, Lord.
+Thou my great Father, I thy dear child;
+Thou in me dwelling, with thee reconciled.
+Verse 3 
+Be thou my breastplate, my sword for the fight;
+Be thou my dignity, thou my delight.
+Thou my soul's shelter, thou my high tow'r;
+Raise thou me Heav'nward, O Pow'r of my pow'r.
+</script>
+<script type="text/plain" id="h14" data-more="" data-title="స్తోత్రము యేసునాథా నీకు సదా - స్తోత్రము యేసునాథా">
+[Verse 1]
+స్తోత్రము యేసునాథా నీకు సదా - స్తోత్రము యేసునాథా 2
+స్తోత్రము చెల్లింతుము నీదు దాసులము - పిత్రపుత్రాత్మలకు 2
+
+[Verse 2]
+నేడు నీదు నామమందున - మేము  - చేరి స్తుతించునట్లు
+చేసిన కృపకై నీకే నిరతము - స్తోత్రము చేసెదము
+
+[Verse 3]
+నీదు రక్తధారచే కలిగిన - సజీవ నవమార్గము
+దాసులము తండ్రి సన్నిధి చేరను - నిత్యము స్వాతంత్య్రము .
+
+[Verse 4]
+ఇట్టి ప్రభావమైన పదవిని - పురుగులమగు మాకు
+ఇంత దయతోడ నిచ్చిన కృపమా - కెంతయె  నాశ్చర్యము
+
+[Verse 5]
+దూతల సైన్యములు శృంగార - గీతముల నెప్పుడు 
+రాజాధిరాజా నీ స్తుతులు పాడుచు - నార్భ టించుచుందురు 
+
+[Verse 6]
+నీవు తప్ప  మాకు పరమందున - వేరెవరు గలరు?
+ఇద్దరయందు నీవు తప్ప మాకు ఆదరణ ఎవరు?
+</script>
+<script type="text/plain" id="h15" data-more="" data-title="It Is Well with My Soul">
+                        When peace, like a river, attendeth my way,
+                        When sorrows like sea billows roll;
+                        Whatever my lot, Thou hast taught me to say,
+                        It is well, it is well with my soul.
+                        </script>
+<script type="text/plain" id="h16" data-more="" data-title="Trust and Obey">
+                        When we walk with the Lord in the light of His Word,
+                        What a glory He sheds on our way!
+                        While we do His good will, He abides with us still,
+                        And with all who will trust and obey.
+                        </script>
+<script type="text/plain" id="h17" data-more="" data-title="Count Your Blessings">
+                        When upon life’s billows you are tempest-tossed,
+                        When you are discouraged, thinking all is lost,
+                        Count your many blessings, name them one by one,
+                        And it will surprise you what the Lord hath done.
+                        </script>
+<script type="text/plain" id="h18" data-more="" data-title="Leaning on the Everlasting Arms">
+                        What a fellowship, what a joy divine,
+                        Leaning on the everlasting arms;
+                        What a blessedness, what a peace is mine,
+                        Leaning on the everlasting arms.
+                        </script>
+<script type="text/plain" id="h19" data-more="" data-title="All Hail the Power of Jesus’ Name">
+                        All hail the power of Jesus’ name!
+                        Let angels prostrate fall;
+                        Bring forth the royal diadem,
+                        And crown Him Lord of all.
+                        </script>
+<script type="text/plain" id="h20" data-more="" data-title="O for a Thousand Tongues to Sing">
+                        O for a thousand tongues to sing
+                        My great Redeemer’s praise,
+                        The glories of my God and King,
+                        The triumphs of His grace!
+                        </script>
+<script type="text/plain" id="h21" data-more="" data-title="Rock of Ages">
+                        Rock of Ages, cleft for me,
+                        Let me hide myself in Thee;
+                        Let the water and the blood,
+                        From Thy riven side which flowed,
+                        Be of sin the double cure,
+                        Save from wrath and make me pure.
+                        </script>
+<script type="text/plain" id="h22" data-more="" data-title="Guide Me, O Thou Great Jehovah">
+                        Guide me, O Thou great Jehovah,
+                        Pilgrim through this barren land;
+                        I am weak, but Thou art mighty;
+                        Hold me with Thy powerful hand.
+                        </script>
+<script type="text/plain" id="h23" data-more="" data-title="Take My Life and Let It Be">
+                        Take my life and let it be
+                        Consecrated, Lord, to Thee;
+                        Take my moments and my days,
+                        Let them flow in ceaseless praise.
+                        </script>
+<script type="text/plain" id="h24" data-more="" data-title="When Morning Gilds the Skies">
+                        When morning gilds the skies,
+                        My heart awaking cries,
+                        May Jesus Christ be praised!
+                        Alike at work and prayer
+                        To Jesus I repair:
+                        May Jesus Christ be praised!
+                        </script>
+<script type="text/plain" id="h25" data-more="" data-title="Standing on the Promises">
+                        Standing on the promises of Christ my King,
+                        Through eternal ages let His praises ring;
+                        Glory in the highest, I will shout and sing,
+                        Standing on the promises of God.
+                        </script>
 <script type="text/plain" id="showers">
-    1. There shall be showers of blessing:
-    This is the promise of love;
-    There shall be seasons refreshing,
-    Sent from the Savior above.
+                        1. There shall be showers of blessing:
+                        This is the promise of love;
+                        There shall be seasons refreshing,
+                        Sent from the Savior above.
 
-    Refrain
-    Showers of blessing,
-    Showers of blessing we need;
-    Mercy-drops round us are falling,
-    But for the showers we plead.
+                        Refrain
+                        Showers of blessing,
+                        Showers of blessing we need;
+                        Mercy-drops round us are falling,
+                        But for the showers we plead.
 
-    2. There shall be showers of blessing—
-    Precious reviving again;
-    Over the hills and the valleys,
-    Sound of abundance of rain.
+                        2. There shall be showers of blessing—
+                        Precious reviving again;
+                        Over the hills and the valleys,
+                        Sound of abundance of rain.
 
-    3. There shall be showers of blessing;
-    Send them upon us, O Lord!
-    Grant to us now a refreshing;
-    Come, and now honor Thy Word.
+                        3. There shall be showers of blessing;
+                        Send them upon us, O Lord!
+                        Grant to us now a refreshing;
+                        Come, and now honor Thy Word.
 
-    4. There shall be showers of blessing;
-    O that today they might fall,
-    Now as to God we’re confessing,
-    Now as on Jesus we call!
+                        4. There shall be showers of blessing;
+                        O that today they might fall,
+                        Now as to God we’re confessing,
+                        Now as on Jesus we call!
 
-    5. There shall be showers of blessing,
-    If we but trust and obey;
-    There shall be seasons refreshing,
-    If we let God have His way.
-    </script>
-<script type="text/plain" id="extra1798603998840" data-extra="" data-title="సంతసిల్లును మీ హృదయాలు">
-    Chorus: 
-    సంతసిల్లును మీ హృదయాలు 2 - సీయోను మహిమజూచి 2
+                        5. There shall be showers of blessing,
+                        If we but trust and obey;
+                        There shall be seasons refreshing,
+                        If we let God have His way.
+                        </script>
+<script type="text/plain" id="extra1798654197046" data-extra="" data-title="మంగళమే యేసునకు">
+Chorus: 
+మంగళమే యేసునకు 1  - మనుజావతారునకు 3
+శృంగార ప్రభువునకు 2 -  క్షేమాధిపతికి 2
 
-    Verse 1:
-    సుందర వరుడు యేసు ప్రభువు 2 - సుందరవతి సీయోను 2 
-    శాశ్వత శోభాతిశయముతో 2 - భాసిల్లుటను జూచి 2 
+Verse 1: 
+పరమ పవిత్రునకు 1 - వరదివ్య తేజునకు 3
+నిరుప మానందునకు 2 - నిపుణ వేద్యునకు 2 
 
-    Verse 2: 
-    నీలమయ నిత్య పునాదులు  - మేలిమి ఛాయామణులు  
-    సూర్యకాంత సుగంధములు  - పుష్యరాగ నిర్మితము 
+Verse 2: 
+దురిత సంహారునకు - వరసుగుణోద్ధారునకు
+కరుణా సంపన్నునకు - జ్ఞానదీప్తునకు 
 
-    Verse 3: 
-    నిత్య మహిమతో వెలిగెడు  - ముత్యాల గుమ్మములు 
-    స్వచ్ఛమగు సువర్ణమయము  - ఆశ్చర్య నగరము
+Verse 3: 
+సత్య ప్రవర్తునకు- సద్ధర్మశీలునకు
+నిత్యా స్వయంజీవునకు - నిర్మలాత్మునకు 
 
-    Verse 4: 
-    జీవవృక్షము జీవఫలములు  - జీవామృతపానము  
-    కాంతి వంతముగా మెరిసేటి  - వింతలుగొల్పు నగరము 
+Verse 4: 
+యుక్తస్తోత్రార్హునకు - భక్త రక్షామణికి
+సత్య పరంజ్యోతియగు - సార్వభౌమునకు
 
-    Verse 5: 
-    స్వర్ణ సమము దాని ప్రజలు  - సంతోష సహితులు  
-    దూతలే వింతపడునట్లు  - ఖ్యాతిని కలిగిన వారు 
+Verse 5: 
+పరమపురి వాసునకు - నరదైవ రూపునకు
+పరమేశ్వర తనయునకు - బ్రణుతింతుము నీకు
+</script>
+<script type="text/plain" id="extra1798654217172" data-extra="" data-title="గొఱ్ఱెపిల్ల వివాహోత్సవ">
+Chorus : 
+గొఱ్ఱెపిల్ల వివాహోత్సవ సమయము వచ్చెను రండి 2 
 
-    Verse 6: 
-    మందిర సమృద్ధిని వారు  - తృప్తి నొందుచున్నారు  
-    ఆనంద ప్రవాహమునందు  - పానము చేయుచున్నారు
+Verse 1: 
+సర్వాధి కారియు - సర్వోన్నతుండైన 2 
+మన తండ్రిని ఘనపరచి - మన ముత్సహించెదము 2 
 
-    Verse 7: 
-    దేవుడు సెలవిచ్చినయట్టి  - దేవో క్తులలో నేది  
-    జరుగకుండగ పోలేదు  - వరుసగా నెరవేరెన్ 
-    </script>
-<script type="text/plain" id="extra1798604113591" data-extra="" data-title="పరమ వరుడు యేసు ప్రభువు రానై యున్నాడు">
-    Chorus : 
-    పరమ వరుడు యేసు ప్రభువు రానై యున్నాడు
-    సిద్దపడు మేలుకొను ఆనందముతో సంధింప
+Verse 2: 
+సిద్ధపడెను వధువు - సుప్రకాశము గల  
+నిర్మల వస్త్రములతో - నలంకరించు కొనెన్
 
-    Verse 1: 
-    నీవు అనుకొనని ఘడియలో మన ప్రభువు త్వరగా వచ్చును
-    సిద్ధముగా నుండు వారెల్లరు - ఆనందముగా తనతో వెళ్ళెదరు 
+Verse 3: 
+పరిశుద్ధుల నీతి - క్రియలే యా వస్త్రములు  
+గొఱ్ఱె పిల్ల రక్తములో శుద్ధి నొందిన వారు 
 
-    Verse 2: 
-    ఆ సయమెంతో సంతోషము  - అందరి కన్నీరు తుడువబడున్
-    శాంతి సమాధాన రాజ్యములో - వెయ్యేండ్లు రాజ్యము నేలెదవు 
+Verse 4: 
+తెల్లని గుర్రముపై కూర్చుండినవాడు  
+నమ్మకమై యున్నట్టి - పెండ్లి కుమారుడు
 
-    Verse 3: 
-    ఆత్మలో నజాగ్రత్తతో నుండక - మేలుకొను ఘడియ ఇదియే
-    బుద్ధిలేని కన్యలను బోలి - నిద్రించుచున్న విడువబడుదువు 
+Verse 5: 
+దేవుని వాక్యమను - నామము గలవాడు  
+రక్తములో ముంచిన - వస్త్రమున్ ధరియించె 
 
-    Verse 4: 
-    బుద్ధిగల కన్యలవలే నిగ్రహముతో దీపము ఆరిపోకుండ నుంచిన
-    మన పెండ్లి కుమారుండొచ్చు  వేళ  - ఆనందముతో నెదురుకొందుము 
+Verse 6: 
+ప్రేమించి సంఘముకై - ప్రాణంబునిడె ప్రభువు  
+పరిశుద్ధ పరచుట కొరకై - తానప్పగించుకొనెన్ 
 
-    Verse 5: 
-    ధన్యులు సిద్ధపడిన వారే - హల్లెలూయ - హల్లెలూయ
-    నిశ్చయముగా నెత్తబడుదురు -  హల్లెలూయ -హల్లెలూయ 
-    </script>
-<script type="text/plain" id="extra1798604249964" data-extra="" data-title="శక్తిగల షాలేమురాజా ">
-    Chorus : 
-    శక్తిగల షాలేమురాజా షారోను రోజా - స్తుతియించెదము యేసు 2 
+Verse 7: 
+శ్రీ యేసు క్రీస్తుండే - సంఘంబునకు శిరస్సు  
+వాక్య ఉదకముతోడ - శుద్ధిపరచుచుండె 
+</script>
+<script type="text/plain" id="extra1798654233766" data-extra="" data-title="పరిశుద్ధ పరిశుద్ధ పరిశుద్ధ ప్రభువా">
+Verse 1: 
+పరిశుద్ధ పరిశుద్ధ పరిశుద్ధ ప్రభువా - వరదూతలైన నిన్ వర్ణింప గలరా
 
-    Verse 1: 
-    కాలము సంపూర్ణముగ పరిణమించగానే
-    కన్య గర్భమున ప్రభో జన్మించితి వీవు - జన్మించితి వీవు 
-    కట్టెదను నా సంఘము నని సెలవిచ్చి  
-    కట్టుచున్నావు మమ్ముల నీ స్వరూపమునకు - నీ ఆలయముగను 
+Verse 2: 
+పరిశుద్ధ జనకుడా   పరమాత్మ రూపుడా - నిరుపమ బలబుద్ధి నీతి ప్రభావా
 
-    Verse 2: 
-    అక్కడను ఇక్కడ నొక్కొక్కరిని యేరి 
-    అద్భుతముగను జత చేయువాడ వీవు - చేయువాడ వీవు 
-    నూతన దంపతులను వింతగా దీవించి  
-    అంతకంతకు వర్ధిల్ల జేయువాడ వీవే - కాయువాడ వీవే 
+Verse 3: 
+పరిశుద్ధ తనయుడా  నరరూపధారుడా - నరులను రక్షించు కరుణా నముద్రా
 
-    Verse 3: 
-    వ్యక్తులను కుటుంబములనుగా మార్చివేసి 
-    శక్తిగల సంఘ వధువుగ మార్చివేసి - నీవే మార్చివేసి
-    వింతగా నా వధువునకు వరుండవై నావు  
-    ఆంతము లేదహా నీ మహిమ రాజ్యమునకు - హల్లెలూయా ఆమెన్ 
+Verse 4: 
+పరిశుద్ధమగు నాత్మ వరములిడు నాత్మ - పరమానంద ప్రేమ భక్తుల కిడుమా
 
-    </script>
-<script type="text/plain" id="extra1798604746361" data-extra="" data-title="పరిశుద్ధ పరిశుద్ధ పరిశుద్ధ ప్రభువా">
-    Verse 1: 
-    పరిశుద్ధ పరిశుద్ధ పరిశుద్ధ ప్రభువా - వరదూతలైన నిన్ వర్ణింప గలరా
+Verse 5: 
+జనక కుమారాత్మలను నేక దేవ - ఘన మహిమ చెల్లును దనర నిత్యముగా
+</script>
+<script type="text/plain" id="extra1798654254897" data-extra="" data-title="శక్తిగల షాలేమురాజా ">
+Chorus : 
+శక్తిగల షాలేమురాజా షారోను రోజా - స్తుతియించెదము యేసు 2 
 
-    Verse 2: 
-    పరిశుద్ధ జనకుడా   పరమాత్మ రూపుడా - నిరుపమ బలబుద్ధి నీతి ప్రభావా
+Verse 1: 
+కాలము సంపూర్ణముగ పరిణమించగానే
+కన్య గర్భమున ప్రభో జన్మించితి వీవు - జన్మించితి వీవు 
+కట్టెదను నా సంఘము నని సెలవిచ్చి  
+కట్టుచున్నావు మమ్ముల నీ స్వరూపమునకు - నీ ఆలయముగను 
 
-    Verse 3: 
-    పరిశుద్ధ తనయుడా  నరరూపధారుడా - నరులను రక్షించు కరుణా నముద్రా
+Verse 2: 
+అక్కడను ఇక్కడ నొక్కొక్కరిని యేరి 
+అద్భుతముగను జత చేయువాడ వీవు - చేయువాడ వీవు 
+నూతన దంపతులను వింతగా దీవించి  
+అంతకంతకు వర్ధిల్ల జేయువాడ వీవే - కాయువాడ వీవే 
 
-    Verse 4: 
-    పరిశుద్ధమగు నాత్మ వరములిడు నాత్మ - పరమానంద ప్రేమ భక్తుల కిడుమా
+Verse 3: 
+వ్యక్తులను కుటుంబములనుగా మార్చివేసి 
+శక్తిగల సంఘ వధువుగ మార్చివేసి - నీవే మార్చివేసి
+వింతగా నా వధువునకు వరుండవై నావు  
+ఆంతము లేదహా నీ మహిమ రాజ్యమునకు - హల్లెలూయా ఆమెన్ 
+</script>
+<script type="text/plain" id="extra1798654267832" data-extra="" data-title="పరమ వరుడు యేసు ప్రభువు రానై యున్నాడు">
+Chorus : 
+పరమ వరుడు యేసు ప్రభువు రానై యున్నాడు
+సిద్దపడు మేలుకొను ఆనందముతో సంధింప
 
-    Verse 5: 
-    జనక కుమారాత్మలను నేక దేవ - ఘన మహిమ చెల్లును దనర నిత్యముగా
-    </script>
-<script type="text/plain" id="extra1798604842584" data-extra="" data-title="గొఱ్ఱెపిల్ల వివాహోత్సవ">
-    Chorus : 
-    గొఱ్ఱెపిల్ల వివాహోత్సవ సమయము వచ్చెను రండి 2 
+Verse 1: 
+నీవు అనుకొనని ఘడియలో మన ప్రభువు త్వరగా వచ్చును
+సిద్ధముగా నుండు వారెల్లరు - ఆనందముగా తనతో వెళ్ళెదరు 
 
-    Verse 1: 
-    సర్వాధి కారియు - సర్వోన్నతుండైన 2 
-    మన తండ్రిని ఘనపరచి - మన ముత్సహించెదము 2 
+Verse 2: 
+ఆ సయమెంతో సంతోషము  - అందరి కన్నీరు తుడువబడున్
+శాంతి సమాధాన రాజ్యములో - వెయ్యేండ్లు రాజ్యము నేలెదవు 
 
-    Verse 2: 
-    సిద్ధపడెను వధువు - సుప్రకాశము గల  
-    నిర్మల వస్త్రములతో - నలంకరించు కొనెన్
+Verse 3: 
+ఆత్మలో నజాగ్రత్తతో నుండక - మేలుకొను ఘడియ ఇదియే
+బుద్ధిలేని కన్యలను బోలి - నిద్రించుచున్న విడువబడుదువు 
 
-    Verse 3: 
-    పరిశుద్ధుల నీతి - క్రియలే యా వస్త్రములు  
-    గొఱ్ఱె పిల్ల రక్తములో శుద్ధి నొందిన వారు 
+Verse 4: 
+బుద్ధిగల కన్యలవలే నిగ్రహముతో దీపము ఆరిపోకుండ నుంచిన
+మన పెండ్లి కుమారుండొచ్చు  వేళ  - ఆనందముతో నెదురుకొందుము 
 
-    Verse 4: 
-    తెల్లని గుర్రముపై కూర్చుండినవాడు  
-    నమ్మకమై యున్నట్టి - పెండ్లి కుమారుడు
+Verse 5: 
+ధన్యులు సిద్ధపడిన వారే - హల్లెలూయ - హల్లెలూయ
+నిశ్చయముగా నెత్తబడుదురు -  హల్లెలూయ -హల్లెలూయ
+</script>
+<script type="text/plain" id="extra1798654291389" data-extra="" data-title="సంతసిల్లును మీ హృదయాలు">
+Chorus: 
+సంతసిల్లును మీ హృదయాలు 2 - సీయోను మహిమజూచి 2
 
-    Verse 5: 
-    దేవుని వాక్యమను - నామము గలవాడు  
-    రక్తములో ముంచిన - వస్త్రమున్ ధరియించె 
+Verse 1:
+సుందర వరుడు యేసు ప్రభువు 2 - సుందరవతి సీయోను 2 
+శాశ్వత శోభాతిశయముతో 2 - భాసిల్లుటను జూచి 2 
 
-    Verse 6: 
-    ప్రేమించి సంఘముకై - ప్రాణంబునిడె ప్రభువు  
-    పరిశుద్ధ పరచుట కొరకై - తానప్పగించుకొనెన్ 
+Verse 2: 
+నీలమయ నిత్య పునాదులు  - మేలిమి ఛాయామణులు  
+సూర్యకాంత సుగంధములు  - పుష్యరాగ నిర్మితము 
 
-    Verse 7: 
-    శ్రీ యేసు క్రీస్తుండే - సంఘంబునకు శిరస్సు  
-    వాక్య ఉదకముతోడ - శుద్ధిపరచుచుండె 
+Verse 3: 
+నిత్య మహిమతో వెలిగెడు  - ముత్యాల గుమ్మములు 
+స్వచ్ఛమగు సువర్ణమయము  - ఆశ్చర్య నగరము
 
-    </script>
-<script type="text/plain" id="extra1798605034778" data-extra="" data-title="మంగళమే యేసునకు">
-    Chorus: 
-    మంగళమే యేసునకు 1  - మనుజావతారునకు 3
-    శృంగార ప్రభువునకు 2 -  క్షేమాధిపతికి 2
+Verse 4: 
+జీవవృక్షము జీవఫలములు  - జీవామృతపానము  
+కాంతి వంతముగా మెరిసేటి  - వింతలుగొల్పు నగరము 
 
-    Verse 1: 
-    పరమ పవిత్రునకు 1 - వరదివ్య తేజునకు 3
-    నిరుప మానందునకు 2 - నిపుణ వేద్యునకు 2 
+Verse 5: 
+స్వర్ణ సమము దాని ప్రజలు  - సంతోష సహితులు  
+దూతలే వింతపడునట్లు  - ఖ్యాతిని కలిగిన వారు 
 
-    Verse 2: 
-    దురిత సంహారునకు - వరసుగుణోద్ధారునకు
-    కరుణా సంపన్నునకు - జ్ఞానదీప్తునకు 
+Verse 6: 
+మందిర సమృద్ధిని వారు  - తృప్తి నొందుచున్నారు  
+ఆనంద ప్రవాహమునందు  - పానము చేయుచున్నారు
 
-    Verse 3: 
-    సత్య ప్రవర్తునకు- సద్ధర్మశీలునకు
-    నిత్యా స్వయంజీవునకు - నిర్మలాత్మునకు 
+Verse 7: 
+దేవుడు సెలవిచ్చినయట్టి  - దేవో క్తులలో నేది  
+జరుగకుండగ పోలేదు  - వరుసగా నెరవేరెన్
+</script>
+<script type="text/plain" id="extra1798654304327" data-extra="" data-title="గుణవంతురాలైన   ఘనమైన స్త్రీయే">
+Chorus :
+గుణవంతురాలైన   ఘనమైన   స్త్రీయే
+గొప్పది  యెంతో   వెలగల   ముత్యము కన్న
 
-    Verse 4: 
-    యుక్తస్తోత్రార్హునకు - భక్త రక్షామణికి
-    సత్య పరంజ్యోతియగు - సార్వభౌమునకు
+Verse 1: 
+క్రీస్తేసు రక్తములో కడుగబడి -  కృపద్వారా రక్షణ పొందిన స్త్రీయే
+కొనియాడ తగినది ధన్యురాలు తానే
 
-    Verse 5: 
-    పరమపురి వాసునకు - నరదైవ రూపునకు
-    పరమేశ్వర తనయునకు - బ్రణుతింతుము నీకు 
-    </script>
-<script type="text/plain" id="extra1798605127334" data-extra="" data-title="స్తుతియు మహిమ">
-    Chorus : 
-    స్తుతియు మహిమ ఘనత నీకే యుగయుగముల వరకు 1
-    ఎంతో నమ్మదగిన దేవా 2
+Verse 2: 
+నీ జనమే నా జనమని ఎంచుకొని -  నిజదేవుని వెదకి వెంటాడిన రూతు
+కొనియాడ తగినది ధన్యురాలు తానే 
 
-    Verse 1: 
-    మా దేవుడవై మాకిచ్చితివి ఎంతో గొప్ప శుభదినము 2
-    మేమందరము ఉత్సహించి సంతోషించెదము 2
-    కొనియాడెదము మరువబడని మేలులజేసెనని 2 
+Verse 3: 
+దేవుని సన్నిధిలో ప్రార్థించగా -  దేవుడు హన్నా ప్రార్థన వినెను
+కొనియాడ తగినది ధన్యురాలు తానే 
 
-    Verse 2: 
-    నీ వొక్కడవే గొప్ప దేవుడవు ఘనకార్యములు చేయుదువు
-    నీదు కృపయే నిరంతరము నిలిచియుండునుగా
-    నిన్ను మేము ఆనందముతో ఆరాధించెదము 
+Verse 4: 
+ఇశ్రాయేలు ప్రజలకు న్యాయము తీర్చి - యుద్దము జయించెను దెబోరా
+కొనియాడ తగినది ధన్యురాలు తానే 
 
-    Verse 3: 
-    నూతనముగ దినదినము నిలుచు నీదు వాత్సల్యత మాపై
-    ఖ్యాతిగ నిలిచే నీ నామమును కీర్తించెదమెప్పుడు
-    ప్రీతితో మాస్తుతులర్పించెదము దాక్షిణ్య ప్రభువా 
+Verse 5: 
+నేను నశించిన నశించెదనని -  తన ప్రజలకై ఎస్తేరు ప్రార్థించె
+కొనియాడ తగినది ధన్యురాలు తానే 
 
-    Verse 4: 
-    నీవే మాకు పరమప్రభుడవై నీ చిత్తము నెరవేర్చితివి
-    జీవమునిచ్చి నడిపించితివి నీ ఆత్మ ద్వారా
-    నడిపించెదవు సమభూమిగల ప్రదేశములో నన్ను 
+Verse 6: 
+ఆభరణ వస్త్రాలంకారముగాక -  అక్షయాలంకారము కల్గిన స్త్రీయే
+కొనియాడ తగినది ధన్యురాలు తానే 
 
-    Verse 5: 
-    భరియించితివి శ్రమలు నిందలు ఓర్చితివన్ని మాకొరకు  
-    మరణము గెల్చి ఓడించితివి సాతాను బలమున్
-    పరము నుండి మాకై వచ్చే ప్రభుయేసు జయము
-    </script><header>
+Verse 7: 
+ప్రభుయేసుని గుణగణములను కల్గి -  పృథివిపై ప్రభు కొరకై నిలిచెడు స్త్రీయే
+కొనియాడ తగినది ధన్యురాలు తానే
+</script>
+<script type="text/plain" id="extra1798654329100" data-extra="" data-title="అద్భుత దీవెనలు - ప్రభువా కుమ్మరించితివి">
+Chorus :
+అద్భుత దీవెనలు - ప్రభువా కుమ్మరించితివి 1 
+నీదు ప్రేమ అపారము - ప్రభువా మాపై జూపితివి 2 
+
+Verse 1: 
+మానవుని చేసినావు - నీ స్వంత రూపమునకు 2 
+నీ కిష్టులముగా బ్రతికి  2 - దీవెనలెన్నో పొందెదము 2 
+
+Verse 2: 
+నూతన జన్మవలన - ఆశీర్వాదములు దొరికె  
+శాపమును దూరపరచి - సర్వంబు క్రొత్తజేసె 
+
+Verse 3: 
+లోకమునుండి వేరై - సిలువను మోయవలెను 
+అప్పుడే ప్రభు దీవించు - స్వాస్థ్యమును గాంతుమెంతో 
+
+Verse 4: 
+తన సుతులుగాను మెలిగి - తన చిత్తమందు నిలిచి 
+జీవజలమును పొంది - దేవెనలెన్నో పొందెదము 
+
+Verse 5: 
+ఆత్మీయముగ నడిచి - శరీర క్రియలను విడిచి 
+ఆయన స్వరము వినుచు - దీవెనలెన్నో పొందెదము 
+
+Verse 6: 
+ఆశీర్వాదముల కొరకు - పిలువబడియున్న మనము 
+ఆజ్ఞలను నెరవేర్చినచో - దీవెనలెన్నో పొందెదము
+</script><header>
         <h1>Sam Aditya &amp; Shulamite</h1>
-        <div>Sing and celebrate with us</div>
-    </header><nav aria-label="Songs"><div id="tabs"></div></nav><main id="page"></main><script id="song-app" data-finished="">
+        <div>O come, let us sing unto the LORD - Psalm 95:1, KJV</div>
+    </header><nav aria-label="Songs"><div id="tabs"></div></nav><main id="page"></main><script id="song-app">
     const pages = [
     {
         id: 'welcome',
@@ -723,6 +1286,11 @@
         tab: 'Couple’s exit',
         title: 'Showers of Blessing',
         slot: 'showers'
+    },
+    {
+        id: 'more',
+        tab: 'Additional songs',
+        title: 'Additional songs'
     }
     ];
     const nav = document.getElementById('tabs'),
@@ -790,7 +1358,8 @@
     }
     let current,
         editing = null,
-        dirty = false;
+        dirty = false,
+        pick = null;
     function song(id) {
         const slot = document.getElementById(id),
             named = 'title' in slot.dataset;
@@ -890,9 +1459,47 @@
         s.dataset.extra = '';
         s.dataset.title = 'New worship song';
         document.body.insertBefore(s, document.querySelector('header'));
-        editing = s.id;
+        editing = pick = s.id;
         dirty = true;
         show(current);
+    }
+    let hymn = 'h1';
+    function songTabs(p) {
+        const more = p.id === 'more',
+            found = sel => [...document.querySelectorAll(sel)].map(x => x.id),
+            ids = more ? found('script[data-more]') : p.slots.concat(found('script[data-extra]'));
+        let active = more ? hymn : pick;
+        if (!ids.includes(active))
+            active = ids[0];
+        if (more)
+            hymn = active;
+        else
+            pick = active;
+        const split = el('div', '', main, 'split'),
+            side = el('div', '', split, 'side'),
+            body = el('div', '', split, 'body');
+        side.setAttribute('role', 'group');
+        side.setAttribute('aria-label', 'Choose a song');
+        ids.forEach((id, n) => {
+            const title = (document.getElementById(id).dataset.title || '').trim() || 'Untitled song';
+            const b = el('button', (n + 1) + '. ' + title, side);
+            if (id === active)
+                b.setAttribute('aria-current', 'true');
+            b.onclick = () => {
+                if (more)
+                    hymn = id;
+                else
+                    pick = id;
+                editing = null;
+                show(current);
+            };
+        });
+        if (!more && !finished())
+            el('button', 'Add another song', side, 'action').onclick = addSong;
+        const start = main.childNodes.length;
+        song(active);
+        while (main.childNodes.length > start)
+            body.append(main.childNodes[start]);
     }
     function finishButton() {
         if (!dirty)
@@ -920,7 +1527,10 @@
         const i = Math.max(0, pages.findIndex(p => p.id === id)),
             p = pages[i];
         [...nav.children].forEach((b, n) => n === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+        const old = main.querySelector('.side'),
+            sideY = old && current === p.id ? old.scrollTop : 0;
         main.textContent = '';
+        main.className = p.id === 'worship' || p.id === 'more' ? 'wide' : '';
         current = p.id;
         if (!i) {
             el('h2', 'Order of songs', main);
@@ -940,21 +1550,17 @@
                 el('p', '“The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace.”', main, 'refrain');
                 el('div', 'Numbers 6:24–26, King James Version', main);
             }
-            (p.slots || [p.slot]).forEach(song);
-            if (p.id === 'worship') {
-                document.querySelectorAll('script[data-extra]').forEach(x => song(x.id));
-                if (!finished()) {
-                    el('div', '', main);
-                    el('button', 'Add another song', main, 'action').onclick = addSong;
-                }
-            }
+            if (p.id === 'worship' || p.id === 'more')
+                songTabs(p);
+            else
+                song(p.slot);
         }
         if (dirty && (!hosted || saver)) {
             el('div', '', main);
             el('button', 'Save to file', main, 'action').onclick = save;
         }
-        const added = [...document.querySelectorAll('script[type="text/plain"][id]')].some(x => x.id !== 'showers' && x.textContent.trim());
-        if (added && !finished() && (!hosted || saver))
+        const added = [...document.querySelectorAll('script[type="text/plain"][id]')].some(x => x.id !== 'showers' && !('more' in x.dataset) && x.textContent.trim());
+        if ((added || dirty) && !finished() && (!hosted || saver))
             finishButton();
         const pager = el('div', '', main, 'pager');
         [[i - 1, 'Previous'], [i + 1, 'Next']].forEach(([n, label]) => {
@@ -964,6 +1570,9 @@
             else
                 b.style.visibility = 'hidden';
         });
+        const list = main.querySelector('.side');
+        if (list)
+            list.scrollTop = sideY;
     }
     function go(id) {
         editing = null;
